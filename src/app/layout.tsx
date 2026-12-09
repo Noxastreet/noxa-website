@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: "NOXA",
+  other: {
+    "business-profile-verification": "wuV8x90g9dkH6aci8l7Nz9Pino7AJf8uVekBeJfPrfI",
+  },
   alternates: {
     canonical: "/",
     languages: {
