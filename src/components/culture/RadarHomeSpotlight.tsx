@@ -2,7 +2,8 @@ import Link from "next/link";
 
 import { Reveal } from "@/components/motion/Reveal";
 import type { Locale } from "@/i18n/landing-copy";
-import { matchesDateFilter } from "@/lib/meets/dateFilters";
+import { readCalendar } from "@/lib/meets/radarCalendar";
+import { mergeMeetRows } from "@/lib/meets/radarFeed";
 import { isEventCurrentlyVisible } from "@/lib/meets/eventVisibility";
 
 import styles from "./RadarHomeSpotlight.module.css";
@@ -40,21 +41,21 @@ type Row = {
 
 const copy = {
   en: {
-    eyebrow: "THIS WEEKEND IN GREECE",
+    eyebrow: "UPCOMING MEETS",
     title: "Where are you going?",
-    body: "See this weekend’s automotive events across Greece.",
-    cta: "Explore this weekend",
-    empty: "No public events are listed for this weekend yet.",
+    body: "Discover automotive events in Greece, Cyprus and Germany.",
+    cta: "Explore the calendar",
+    empty: "No upcoming events are listed yet.",
     events: "events",
     cities: "cities",
     view: "View event",
   },
   el: {
-    eyebrow: "ΤΟ ΣΑΒΒΑΤΟΚΥΡΙΑΚΟ ΣΤΗΝ ΕΛΛΑΔΑ",
+    eyebrow: "ΕΠΟΜΕΝΕΣ ΣΥΝΑΝΤΗΣΕΙΣ",
     title: "Πού θα πας;",
-    body: "Βρες συναντήσεις για αυτοκίνητα και μηχανές σε όλη την Ελλάδα.",
-    cta: "Δες το Σαββατοκύριακο",
-    empty: "Δεν έχουν ανακοινωθεί ακόμη συναντήσεις για αυτό το Σαββατοκύριακο.",
+    body: "Βρες συναντήσεις για αυτοκίνητα και μηχανές στην Ελλάδα, την Κύπρο και τη Γερμανία.",
+    cta: "Δες το ημερολόγιο",
+    empty: "Δεν έχουν ανακοινωθεί νέες συναντήσεις ακόμη.",
     events: "συναντήσεις",
     cities: "πόλεις",
     view: "Δες τη συνάντηση",
@@ -73,7 +74,7 @@ async function loadUpcoming(): Promise<Row[] | null> {
   const query = new URLSearchParams({
     select: "id,public_slug,title,title_el,event_type,starts_at,ends_at,timezone,city,location_text,country_code",
     status: "eq.published",
-    country_code: "eq.GR",
+    country_code: "in.(GR,CY,DE)",
     // Keep past listings from filling the row limit. The final check still handles exact end times.
     or: `(starts_at.gte.${new Date(Date.now() - 86400000).toISOString().slice(0,10)},ends_at.gte.${new Date().toISOString().slice(0,10)})`,
     order: "starts_at.asc",
@@ -96,26 +97,20 @@ async function loadUpcoming(): Promise<Row[] | null> {
 }
 
 export async function RadarHomeSpotlight({ locale }: { locale: Locale }) {
-  const events = await loadUpcoming();
+  const [reviewed, daily] = await Promise.all([loadUpcoming(), readCalendar()]);
   const text = copy[locale];
   const base = locale === "el" ? "/el" : "";
 
-  const weekend = (events ?? []).filter(
-    (event) =>
-      event.country_code === "GR" &&
-      matchesDateFilter(
-        event.starts_at,
-        "weekend",
-        event.timezone || "Europe/Athens",
-        new Date(),
-        event.ends_at,
-      ),
-  );
-
-  const cities = Array.from(
-    new Set(weekend.map((event) => event.city).filter((city): city is string => Boolean(city))),
-  );
-  const cards = weekend.slice(0, 3);
+  const upcoming = mergeMeetRows(reviewed ?? [], daily?.events ?? []);
+  const cities = Array.from(new Set(upcoming.map(row => row.city).filter(Boolean)));
+  const countries = new Set<string>();
+  const first = upcoming.filter(event => {
+    if (countries.has(event.country_code)) return false;
+    countries.add(event.country_code);
+    return true;
+  });
+  const cards = [...first, ...upcoming.filter(event => !first.includes(event))].slice(0, 3)
+    .sort((a,b) => Date.parse(a.starts_at) - Date.parse(b.starts_at));
 
   return (
     <section className={styles.section} aria-labelledby="weekend-heading">
@@ -128,9 +123,9 @@ export async function RadarHomeSpotlight({ locale }: { locale: Locale }) {
             </p>
             <h2 id="weekend-heading">{text.title}</h2>
             <p className={styles.body}>{text.body}</p>
-            {weekend.length > 0 && <div className={styles.weekendStats}>
-              <strong>{weekend.length}</strong>
-              <span>{weekend.length === 1 ? (locale === "el" ? "συνάντηση" : "event") : text.events}</span>
+            {upcoming.length > 0 && <div className={styles.weekendStats}>
+              <strong>{upcoming.length}</strong>
+              <span>{upcoming.length === 1 ? (locale === "el" ? "συνάντηση" : "event") : text.events}</span>
               {cities.length > 0 && <><i>·</i>
               <strong>{cities.length}</strong>
               <span>{cities.length === 1 ? (locale === "el" ? "πόλη" : "city") : text.cities}</span></>}
@@ -138,12 +133,12 @@ export async function RadarHomeSpotlight({ locale }: { locale: Locale }) {
             {cities.length ? <p className={styles.cityLine}>{cities.slice(0, 5).join(" · ")}</p> : null}
           </div>
 
-          <Link className={styles.cta} href={`${base}/meets?country=GR&date=weekend`}>
+          <Link className={styles.cta} href={`${base}/meets`}>
             {text.cta} <span aria-hidden="true">→</span>
           </Link>
         </Reveal>
 
-        {events && weekend.length === 0 ? (
+        {reviewed && daily && upcoming.length === 0 ? (
           <Reveal delay={0.06}>
             <div className={styles.weekendEmpty}>{text.empty}</div>
           </Reveal>
@@ -162,7 +157,7 @@ export async function RadarHomeSpotlight({ locale }: { locale: Locale }) {
                   <span>{CATEGORY[event.event_type] ?? "EVENT"}</span>
                 </div>
                 <h3>{locale==="el" ? event.title_el?.trim() || event.title : event.title}</h3>
-                <p>{event.city ?? event.location_text ?? event.country_code}</p>
+                <p>{[event.city ?? event.location_text, event.country_code].filter(Boolean).join(" · ")}</p>
                 <span className={styles.cardLink}>{text.view} →</span>
               </Link>
             ))}

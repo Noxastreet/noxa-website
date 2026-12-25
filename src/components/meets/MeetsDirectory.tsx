@@ -143,14 +143,16 @@ export function MeetsDirectory({
   locale,
   initialFilters = {},
   unavailable = false,
+  partial = false,
 }: {
   events: MeetsDirectoryEvent[];
   detectedCountryCode: string;
   locale: "en" | "el";
   initialFilters?: InitialFilters;
   unavailable?: boolean;
+  partial?: boolean;
 }) {
-  const countries = useMemo(() => Array.from(new Set(["GR",...events.map((event) => event.countryCode)])).sort(), [events]);
+  const countries = useMemo(() => Array.from(new Set(["GR","CY","DE",...events.map((event) => event.countryCode)])), [events]);
   const fallbackCountry = countries.includes(detectedCountryCode)
     ? detectedCountryCode
     : countries.includes("GR")
@@ -234,7 +236,7 @@ export function MeetsDirectory({
   const t = locale === "el" ? {
     eyebrow: "NOXA MEETS",
     title: "Πού πάμε;",
-    body: "Συναντήσεις αυτοκινήτων, βόλτες με μηχανές και αγώνες σε όλη την Ελλάδα.",
+    body: "Συναντήσεις, βόλτες και αγώνες στην Ελλάδα, την Κύπρο και τη Γερμανία.",
     explore: "Ημερολόγιο",
     upcoming: "UPCOMING EVENTS",
     sectionTitle: "Ημερολόγιο",
@@ -287,7 +289,7 @@ export function MeetsDirectory({
   } : {
     eyebrow: "NOXA MEETS",
     title: "Find your next meet.",
-    body: "Car meets, motorcycle rides and motorsport across Greece. Pick a date and see who’s heading out.",
+    body: "Car meets, rides and motorsport in Greece, Cyprus and Germany. Pick a date and see who’s heading out.",
     explore: "Event calendar",
     upcoming: "UPCOMING EVENTS",
     sectionTitle: "Event calendar",
@@ -413,7 +415,7 @@ export function MeetsDirectory({
               <p>{t.body}</p>
               <div className="meet-acts">
                 <a className="cta" href="#events">{t.explore}<ArrowDown weight="bold"/></a>
-                <Link className="link" href={locale === "el" ? "/el/meets/submit" : "/meets/submit"}>{t.add}<Plus weight="bold"/></Link>
+                <Link className="link" href={locale === "el" ? "/el/meets/submit" : "/meets/submit"}>{country==="GR" ? t.add : locale==="el"?"Προσθήκη στην Ελλάδα":"Add in Greece"}<Plus weight="bold"/></Link>
               </div>
             </div>
           </section>
@@ -426,11 +428,18 @@ export function MeetsDirectory({
               <p aria-live="polite">{countryLabel}{selectedCity==="all"?"":" · "+selectedCity}{unavailable || !events.length?"":" · "+visible.length+" "+(locale==="el"?(visible.length===1?"εκδήλωση":"εκδηλώσεις"):(visible.length===1?"event":"events"))}</p>
             </div>
 
+            <div className={styles.markets} role="group" aria-label={t.country}>
+              {countries.map(code=><button type="button" key={code} aria-pressed={country===code}
+                onClick={()=>{setCountry(code);setCity("all");setPersonalMode("all")}}>
+                {countryName(code,locale)}
+              </button>)}
+            </div>
+            {partial && !unavailable && <p className={styles.partial} role="status">{locale==="el"?"Μερικές πηγές δεν είναι διαθέσιμες. Η λίστα μπορεί να είναι ελλιπής.":"Some sources are unavailable. This calendar may be incomplete."}</p>}
             {unavailable && <div className={styles.empty} role="status">
               <strong>{locale==="el"?"Το ημερολόγιο δεν φορτώθηκε.":"The calendar could not load."}</strong>
               <button type="button" onClick={()=>window.location.reload()}>{locale==="el"?"Νέα προσπάθεια":"Try again"}</button>
             </div>}
-            {!unavailable && !events.length && !hasActiveFilters && <div className={styles.invitation}>
+            {!unavailable && !partial && !countryEvents.length && !hasActiveFilters && country==="GR" && <div className={styles.invitation}>
               <div>
                 <h3>{locale==="el"?"Κανονίζετε συνάντηση;":"Planning a meet?"}</h3>
                 <p>{locale==="el"?"Δεν έχουν ανακοινωθεί ακόμη συναντήσεις. Στείλε μας τη δική σου για να τη δει η παρέα.":"There are no upcoming listings yet. Send us the details of your next meet so others can find it."}</p>
@@ -523,7 +532,7 @@ export function MeetsDirectory({
               />
             </div>
 
-            {selectedCity !== "all" ? <div className={growth.followWrap}><FollowSubscriptionForm locale={locale} target={{ type: "city", city: selectedCity, countryCode: country }} title={t.followCity(selectedCity)} /></div> : null}
+            {selectedCity !== "all" && country==="GR" ? <div className={growth.followWrap}><FollowSubscriptionForm locale={locale} target={{ type: "city", city: selectedCity, countryCode: country }} title={t.followCity(selectedCity)} /></div> : null}
 
             {recommendations.length ? (
               <section className={discovery.recommendations} aria-labelledby="noxa-recommendations-title">
@@ -597,7 +606,7 @@ export function MeetsDirectory({
                   <SavedEventButton eventId={event.id} locale={locale} compact />
                 </div>
               </article>;
-            })}</div> : lead || unavailable || (!events.length && !hasActiveFilters) ? null : <div className={styles.empty}><strong>{personalMode === "saved" ? t.savedEmpty : personalMode === "nearby" ? t.nearbyEmpty : t.noEvents}</strong><p>{personalMode==="saved"?(locale==="el"?"Πάτησε την καρδιά σε μια συνάντηση για να τη βρεις εδώ.":"Tap the heart on an event to keep it here."):hasActiveFilters?t.noEventsBody:locale==="el"?"Μόλις εγκριθεί η επόμενη συνάντηση, θα τη βρεις εδώ.":"New meets appear here as soon as they’re approved."}</p>{!hasActiveFilters&&<Link href={locale==="el"?"/el/meets/submit":"/meets/submit"}>{locale==="el"?"Πρόσθεσε συνάντηση":"List your event"}</Link>}{hasActiveFilters ? <button type="button" onClick={resetFilters}>{t.reset}</button> : null}</div>}
+            })}</div> : lead || unavailable || (!countryEvents.length && !hasActiveFilters && (country==="GR" || partial)) ? null : <div className={styles.empty}><strong>{personalMode === "saved" ? t.savedEmpty : personalMode === "nearby" ? t.nearbyEmpty : t.noEvents}</strong><p>{personalMode==="saved"?(locale==="el"?"Πάτησε την καρδιά σε μια συνάντηση για να τη βρεις εδώ.":"Tap the heart on an event to keep it here."):hasActiveFilters?t.noEventsBody:locale==="el"?"Μόλις εγκριθεί η επόμενη συνάντηση, θα τη βρεις εδώ.":"New meets appear here as soon as they’re approved."}</p>{!hasActiveFilters&&country==="GR"&&<Link href={locale==="el"?"/el/meets/submit":"/meets/submit"}>{locale==="el"?"Πρόσθεσε συνάντηση":"List your event"}</Link>}{hasActiveFilters ? <button type="button" onClick={resetFilters}>{t.reset}</button> : null}</div>}
           </div>
         </section>
       </main>

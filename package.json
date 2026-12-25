@@ -13,6 +13,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test:daily-radar": "node --experimental-strip-types scripts/test-daily-radar.mjs",
     "test:radar-adapters": "node --experimental-strip-types scripts/test-radar-community-adapters.mjs",
     "test:radar-quality": "node --experimental-strip-types scripts/test-radar-quality-gate.mjs",
     "test:radar-enrichment": "node --experimental-strip-types scripts/test-radar-enrichment.mjs",

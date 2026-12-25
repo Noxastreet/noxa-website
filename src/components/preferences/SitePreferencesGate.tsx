@@ -45,7 +45,7 @@ export function SitePreferencesGate(){
         <button className="close" type="button" aria-label={el?"Κλείσιμο":"Close"} onClick={()=>dialog.current?.close()}><X size={25}/></button>
         <div className="kicker">NOXA</div>
         <h2 id="pref-label">{el?"Επιλογή χώρας":"Choose country"}</h2>
-        <p>{el?"Οι συναντήσεις μας ξεκινούν από την Ελλάδα. Αν δεν υπάρχουν εκδηλώσεις στη χώρα σου, θα βλέπεις τις ελληνικές.":"Our calendar starts in Greece. If your country has no events, we’ll show the Greek calendar."}</p>
+        <p>{el?"Το ημερολόγιο καλύπτει Ελλάδα, Κύπρο και Γερμανία. Για τις υπόλοιπες χώρες εμφανίζεται το ελληνικό πρόγραμμα.":"Choose Greece, Cyprus or Germany for the calendar. Other countries default to Greece."}</p>
         <select aria-labelledby="pref-label" value={selected} onChange={e=>select(e.target.value)}>{list.map(x=><option key={x.code} value={x.code}>{x.name}</option>)}</select>
         <p>{el?"Με την αποθήκευση χρησιμοποιούνται απαραίτητα cookies και τοπική αποθήκευση για τη χώρα σου.":"Save to remember your country on this device with essential cookies and local storage."} <a className="nx-policy" href="/privacy" target="_blank" rel="noopener">{el?"Απόρρητο":"Privacy"}</a></p>
         <button className="cta" onClick={save}>{el?"Αποθήκευση":"Save preference"}</button>

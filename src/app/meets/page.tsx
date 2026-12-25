@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 
 import { MeetsDirectoryPage } from "@/components/meets/MeetsDirectoryPage";
 
-const TITLE = "NOXA Meets — Car & Moto Events Across Greece";
+const TITLE = "NOXA Meets — Car & Moto Events in Greece, Cyprus & Germany";
 const DESCRIPTION =
-  "Find public car meets, moto gatherings and motorsport events across Greece with NOXA Meets.";
+  "Find public car meets, moto gatherings and motorsport events in Greece, Cyprus and Germany with NOXA Meets.";
 
 export const metadata: Metadata = {
-  title: "Meets — Car & Moto Events Across Greece",
+  title: "Meets — Car & Moto Events in Greece, Cyprus & Germany",
   description: DESCRIPTION,
   alternates: {
     canonical: "https://noxastreetapp.com/meets",

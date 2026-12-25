@@ -67,6 +67,7 @@ function trafficSource() {
 }
 
 function track(eventId: string, kind: MetricKind, source = "direct") {
+  if(eventId.startsWith("radar-")) return;
   return fetch(TRACK_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -311,6 +312,7 @@ export function EventActions({ eventId, eventTitle, eventCategory, startsAt, end
   const [reportOpen, setReportOpen] = useState(false);
   const [reportState, setReportState] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [reportMessage, setReportMessage] = useState("");
+  const daily = eventId.startsWith("radar-");
   const hasExactMap = locationPrecision === "exact" && typeof latitude === "number" && Number.isFinite(latitude) && typeof longitude === "number" && Number.isFinite(longitude);
 
   useEffect(() => {
@@ -371,6 +373,10 @@ export function EventActions({ eventId, eventTitle, eventCategory, startsAt, end
   }
 
   function openMap() {
+    if (daily && !hasExactMap) {
+      window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(location), "_blank", "noopener,noreferrer");
+      return;
+    }
     if (!hasExactMap || latitude === null || longitude === null) return;
     void track(eventId, "map_click");
     window.open(`https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`, "_blank", "noopener,noreferrer");
@@ -457,7 +463,7 @@ export function EventActions({ eventId, eventTitle, eventCategory, startsAt, end
       <div className={actionStyles.actions}>
         {(shareOpen || calendarOpen) ? <button className={actionStyles.menuBackdrop} type="button" aria-label={t.close} onClick={closeMenus} /> : null}
         <div className={actionStyles.toolbar}>
-          {hasExactMap ? <button className={`${actionStyles.actionButton} ${actionStyles.primary}`} onClick={openMap} type="button"><Icon name="map" />{t.map}</button> : null}
+          {hasExactMap || daily ? <button className={`${actionStyles.actionButton} ${actionStyles.primary}`} onClick={openMap} type="button"><Icon name="map" />{t.map}</button> : null}
           <button className={`${actionStyles.actionButton} ${actionStyles.secondary} ${saved ? actionStyles.pressed : ""}`} aria-pressed={saved} onClick={toggleSave} type="button"><Icon name="heart" filled={saved} />{saved ? t.saved : t.save}</button>
           <div className={actionStyles.menuWrap}>
             <button className={actionStyles.menuTrigger} aria-expanded={shareOpen} onClick={() => { setShareOpen((open) => !open); setCalendarOpen(false); }} type="button"><Icon name="share" />{shared ? t.copied : t.share}</button>
@@ -475,7 +481,8 @@ export function EventActions({ eventId, eventTitle, eventCategory, startsAt, end
             </div> : null}
           </div>
         </div>
-        <button className={actionStyles.textAction} onClick={() => setReportOpen(true)} type="button">{t.report}</button>
+        {daily ? <a className={actionStyles.textAction} href={"mailto:support@noxastreetapp.com?subject="+encodeURIComponent("NOXA · "+eventId)}>{t.report}</a> :
+          <button className={actionStyles.textAction} onClick={() => setReportOpen(true)} type="button">{t.report}</button>}
       </div>
       {reportOpen ? (
         <div className={pageStyles.modalBackdrop} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setReportOpen(false); }}>

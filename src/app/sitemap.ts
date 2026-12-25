@@ -1,3 +1,4 @@
+import { readCalendar } from "@/lib/meets/radarCalendar";
 import type { MetadataRoute } from "next";
 
 import { isEventCurrentlyVisible } from "@/lib/meets/eventVisibility";
@@ -35,7 +36,9 @@ async function loadVisibleEvents(): Promise<EventSitemapRow[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const events = await loadVisibleEvents();
+  const [reviewed, feed] = await Promise.all([loadVisibleEvents(),readCalendar()]);
+  const known = new Set(reviewed.map(row=>row.public_slug));
+  const events = [...reviewed,...(feed?.events??[]).filter(row=>!known.has(row.public_slug))];
   type SitemapEntry = MetadataRoute.Sitemap[number];
 
   const page = (

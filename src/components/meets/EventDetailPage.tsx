@@ -1,3 +1,5 @@
+import { readCalendar } from "@/lib/meets/radarCalendar";
+import { mergeMeetRows } from "@/lib/meets/radarFeed";
 import { Footer } from "../scenes/Coast";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -112,6 +114,10 @@ export function localizePublicEvent(event: EventRow, locale: "en" | "el"): Local
 }
 
 export async function loadPublicEvent(slug: string): Promise<EventRow | null> {
+  if (slug.startsWith("radar-")) {
+    const row=(await readCalendar())?.events.find(item=>item.public_slug===slug);
+    if(row) return row;
+  }
   const query = new URLSearchParams({
     select: "id,public_slug,title,title_el,event_type,starts_at,ends_at,timezone,location_text,location_text_el,city,region,country_code,organizer_name,organizer_url,organizer_profile_id,source_name,source_url,summary,summary_el,featured,partner_badge,cover_image_url,cover_image_source_url,cover_image_alt,cover_image_alt_el,latitude,longitude,location_precision",
     public_slug: `eq.${slug}`,
@@ -132,6 +138,7 @@ export async function loadPublicEvent(slug: string): Promise<EventRow | null> {
 }
 
 async function loadRelatedEvents(event: EventRow): Promise<RelatedEvent[]> {
+  const local=(await readCalendar())?.events.filter(r=>r.country_code===event.country_code) ?? [];
   const query = new URLSearchParams({
     select: "id,public_slug,title,title_el,event_type,starts_at,ends_at,timezone,location_text,location_text_el,city,region,country_code,latitude,longitude,location_precision",
     status: "eq.published",
@@ -146,8 +153,8 @@ async function loadRelatedEvents(event: EventRow): Promise<RelatedEvent[]> {
       headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
       next: { revalidate: 60 },
     });
-    if (!response.ok) return [];
-    const rows = await response.json() as RelatedEvent[];
+    const reviewed = response.ok ? await response.json() as RelatedEvent[] : [];
+    const rows = mergeMeetRows(reviewed,local);
     const currentFamily = eventFamily(event.event_type);
     return rows
       .filter((row) => row.id !== event.id && isEventCurrentlyVisible(row.starts_at, row.ends_at))
@@ -163,7 +170,7 @@ async function loadRelatedEvents(event: EventRow): Promise<RelatedEvent[]> {
       .slice(0, 4)
       .map(({ row }) => row);
   } catch {
-    return [];
+    return local.filter(item=>item.id!==event.id).slice(0,4);
   }
 }
 
@@ -197,7 +204,9 @@ export async function EventDetailPage({ slug, locale }: { slug: string; locale: 
   const related = await loadRelatedEvents(event);
   const content = localizePublicEvent(event, locale);
   const past = isPastEvent(event.starts_at, event.ends_at);
-  const place = [content.locationText, event.city, event.region].filter(Boolean).join(" · ") || event.country_code;
+  const daily=event.id.startsWith("radar-");
+  const countryName = daily ? new Intl.DisplayNames([locale],{type:"region"}).of(event.country_code) : null;
+  const place = [content.locationText, event.city, event.region, countryName].filter(Boolean).join(" · ") || event.country_code;
   const base = locale === "el" ? "/el" : "";
   const pastText = locale === "el" ? "ΟΛΟΚΛΗΡΩΜΕΝΟ EVENT" : "PAST EVENT";
   const category = categoryLabel(event.event_type, locale);
@@ -210,7 +219,7 @@ export async function EventDetailPage({ slug, locale }: { slug: string; locale: 
     event.latitude !== null &&
     event.longitude !== null
       ? `https://www.google.com/maps/search/?api=1&query=${event.latitude},${event.longitude}`
-      : null;
+      : daily ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}` : null;
 
   return (
     <div className={styles.page}>
@@ -236,7 +245,11 @@ export async function EventDetailPage({ slug, locale }: { slug: string; locale: 
             </div>
             <p className={styles.category}>{category}</p>
             <h1>{content.title}</h1>
-            <p className={styles.heroMeta}>{formatDate(event.starts_at, event.timezone, locale)}</p>
+            <p className={styles.heroMeta}>{formatDate(event.starts_at, event.timezone, locale)}
+              {daily && event.ends_at && event.starts_at.slice(0,10)!==event.ends_at.slice(0,10) &&
+                <> – {formatDate(event.ends_at,event.timezone,locale)}</>}
+              {daily && (locale==="el" ? " · Τοπική ώρα" : " · Local time")}
+            </p>
             <p className={styles.heroPlace}>{place}</p>
             {hasCoverImage ? (
               event.cover_image_source_url ? (
@@ -280,6 +293,8 @@ export async function EventDetailPage({ slug, locale }: { slug: string; locale: 
                 <section className={styles.block}>
                   <span>{locale === "el" ? "ΤΟΠΟΘΕΣΙΑ" : "LOCATION"}</span>
                   <strong>{place}</strong>
+                  {daily && !hasCoverImage && event.location_precision==="exact" &&
+                    <small style={{display:"block",marginTop:10}}>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a></small>}
                   {directionsHref ? (
                     <div className={discovery.locationActions}>
                       <a href={directionsHref} target="_blank" rel="noreferrer">
@@ -292,7 +307,7 @@ export async function EventDetailPage({ slug, locale }: { slug: string; locale: 
               <aside className={discovery.sideStack}>
                 <div className={styles.organizerCard}>
                   <span>{locale === "el" ? "ΠΗΓΗ" : "SOURCE"}</span>
-                  <h2>{locale === "el" ? "Επίσημες πληροφορίες event" : "Official event information"}</h2>
+                  <h2>{daily ? event.organizer_name : locale === "el" ? "Επίσημες πληροφορίες event" : "Official event information"}</h2>
                   <a href={event.source_url} rel="noreferrer" target="_blank">{locale === "el" ? "Άνοιγμα πηγής" : "Open source"} ↗</a>
                   <small>{locale === "el" ? "Έλεγξε την επίσημη πηγή για τις τελευταίες αλλαγές." : "Check the official source for the latest changes."}</small>
                 </div>

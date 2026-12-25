@@ -20,3 +20,10 @@
 .invitation p{max-width:49ch;margin:15px 0 0;font-size:clamp(16px,1.3vw,20px);line-height:1.5;color:#eee}
 .invitation a{display:flex;align-items:center;gap:14px;padding:15px 20px;white-space:nowrap;border-radius:8px;background:#c8102e;font-weight:650;color:white}
 @media(max-width:800px){.invitation{flex-direction:column;align-items:start;background-position:72% center}.invitation a{font-size:15px}.invitation h3{overflow-wrap:anywhere}}
+.markets{display:flex;align-items:center;gap:clamp(22px,3vw,54px);max-width:100%;margin:12px 0 24px;overflow:auto;scrollbar-width:none;border-bottom:1px solid #ffffff24}
+.markets button{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:8px 0 13px;color:#bebfc4;font-size:clamp(16px,1.52vw,22px);font-weight:620;letter-spacing:-.02em;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+.markets button:hover{color:white}
+.markets button[aria-pressed=true]{color:white;border-color:#e32944}
+.markets button:focus-visible{outline:2px solid white;outline-offset:-3px}
+.partial{color:#d8d8dc;font-size:1rem;margin:0 0 24px}
+@media(max-width:440px){.markets{gap:20px}.markets button{font-size:15px}}

@@ -1,3 +1,5 @@
+import { readCalendar } from "@/lib/meets/radarCalendar";
+import { mergeMeetRows } from "@/lib/meets/radarFeed";
 import { cookies, headers } from "next/headers";
 
 import { isEventCurrentlyVisible } from "@/lib/meets/eventVisibility";
@@ -24,6 +26,7 @@ type Row = {
   region: string | null;
   organizer_name: string | null;
   source_name: string;
+  source_url: string;
   featured: boolean;
   partner_badge: string | null;
   cover_image_url: string | null;
@@ -47,7 +50,7 @@ function savedCountry(value: string | undefined) {
 
 async function loadEventRows(): Promise<Row[] | null> {
   const query = new URLSearchParams({
-    select: "id,public_slug,country_code,title,title_el,event_type,starts_at,ends_at,timezone,location_text,location_text_el,city,region,organizer_name,source_name,featured,partner_badge,cover_image_url,cover_image_alt,cover_image_alt_el,latitude,longitude,location_precision",
+    select: "id,public_slug,country_code,title,title_el,event_type,starts_at,ends_at,timezone,location_text,location_text_el,city,region,organizer_name,source_name,source_url,featured,partner_badge,cover_image_url,cover_image_alt,cover_image_alt_el,latitude,longitude,location_precision",
     status: "eq.published",
     // Keep past listings from filling the row limit. The final check still handles exact end times.
     or: `(starts_at.gte.${new Date(Date.now() - 86400000).toISOString().slice(0,10)},ends_at.gte.${new Date().toISOString().slice(0,10)})`,
@@ -101,14 +104,15 @@ function localizeEvents(rows: Row[], locale: "en" | "el"): MeetsDirectoryEvent[]
 }
 
 export async function MeetsDirectoryPage({ locale, initialFilters = {} }: { locale: "en" | "el"; initialFilters?: InitialFilters }) {
-  const [requestHeaders, cookieStore, rows] = await Promise.all([
+  const [requestHeaders, cookieStore, rows, daily] = await Promise.all([
     headers(),
     cookies(),
     loadEventRows(),
+    readCalendar(),
   ]);
-  const events = localizeEvents(rows ?? [], locale);
+  const events = localizeEvents(mergeMeetRows(rows ?? [], daily?.events ?? []), locale);
   const detectedCountryCode = savedCountry(cookieStore.get("noxa_country")?.value)
     ?? requestHeaders.get("x-vercel-ip-country")
     ?? fallbackCountry(requestHeaders.get("accept-language"));
-  return <MeetsDirectory unavailable={rows===null} detectedCountryCode={detectedCountryCode} events={events} initialFilters={initialFilters} locale={locale} />;
+  return <MeetsDirectory unavailable={rows===null && !daily} partial={!daily || rows===null} detectedCountryCode={detectedCountryCode} events={events} initialFilters={initialFilters} locale={locale} />;
 }
