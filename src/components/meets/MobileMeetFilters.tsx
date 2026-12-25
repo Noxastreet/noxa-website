@@ -129,7 +129,7 @@ export function MobileMeetFilters({
         </button>
       </div>
       <div className={styles.mobileFilterFooter}>
-        <span>{eventCount} {t.events}</span>
+        <span>{eventCount} {eventCount === 1 ? (locale === "el" ? "συνάντηση" : "event") : t.events}</span>
         <button type="button" onClick={onReset}>{t.reset}</button>
       </div>
 

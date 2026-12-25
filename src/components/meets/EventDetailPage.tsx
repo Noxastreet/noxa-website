@@ -205,6 +205,7 @@ export async function EventDetailPage({ slug, locale }: { slug: string; locale: 
   const content = localizePublicEvent(event, locale);
   const past = isPastEvent(event.starts_at, event.ends_at);
   const daily=event.id.startsWith("radar-");
+  const localDay = new Intl.DateTimeFormat("sv-SE", {timeZone:event.timezone || "Europe/Athens"});
   const countryName = daily ? new Intl.DisplayNames([locale],{type:"region"}).of(event.country_code) : null;
   const place = [content.locationText, event.city, event.region, countryName].filter(Boolean).join(" · ") || event.country_code;
   const base = locale === "el" ? "/el" : "";
@@ -246,7 +247,7 @@ export async function EventDetailPage({ slug, locale }: { slug: string; locale: 
             <p className={styles.category}>{category}</p>
             <h1>{content.title}</h1>
             <p className={styles.heroMeta}>{formatDate(event.starts_at, event.timezone, locale)}
-              {daily && event.ends_at && event.starts_at.slice(0,10)!==event.ends_at.slice(0,10) &&
+              {daily && event.ends_at && localDay.format(new Date(event.starts_at)) !== localDay.format(new Date(event.ends_at)) &&
                 <> – {formatDate(event.ends_at,event.timezone,locale)}</>}
               {daily && (locale==="el" ? " · Τοπική ώρα" : " · Local time")}
             </p>

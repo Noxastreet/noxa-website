@@ -3,6 +3,9 @@ import type { MetadataRoute } from "next";
 
 import { isEventCurrentlyVisible } from "@/lib/meets/eventVisibility";
 
+// Use the runtime feed even when the build environment cannot reach the sources.
+export const dynamic = "force-dynamic";
+
 const SUPABASE_URL = "https://qrouwtqsqrfeeeppyeru.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_vR9wivNa_fIb0QKmqua6Wg_H_7OPvUk";
 const SITE = "https://noxastreetapp.com";

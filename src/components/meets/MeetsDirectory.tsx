@@ -510,7 +510,7 @@ export function MeetsDirectory({
                   </div>
                 </div>
                 <div className={styles.filterFooter}>
-                  <span>{events.length>0 && <>{visible.length} {t.found}</>}</span>
+                  <span>{events.length>0 && <>{visible.length} {visible.length === 1 ? (locale === "el" ? "αποτέλεσμα" : "event") : t.found}</>}</span>
                   {hasActiveFilters ? <button className={styles.resetButton} type="button" onClick={resetFilters}>{t.reset}</button> : null}
                 </div>
               </div>
