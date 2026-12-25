@@ -10,6 +10,7 @@ import { SitePreferencesGate } from "@/components/preferences/SitePreferencesGat
 import "./globals.css";
 import "./header-logo.css";
 import "./public-feature-visibility.css";
+import "@/components/scenes/sithonia.css";
 
 const SITE_TITLE = "NOXA — Automotive Platform for Greece";
 const SITE_DESCRIPTION =
@@ -83,7 +84,7 @@ export default async function RootLayout({
   const locale = requestHeaders.get("x-noxa-locale") === "el" ? "el" : "en";
 
   return (
-    <html lang={locale}>
+    <html lang={locale} data-scroll-behavior="smooth">
       <body>
         <MotionProvider><ScrollProgress />{children}</MotionProvider>
         <SitePreferencesGate />

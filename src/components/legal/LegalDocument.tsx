@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 
-import { NoxaLogo } from "@/components/brand/NoxaLogo";
+
+import { Chrome, Footer } from "../scenes/Coast";
 
 type LegalSection = {
   id: string;
@@ -25,25 +25,16 @@ export function LegalDocument({
   sections,
 }: LegalDocumentProps) {
   return (
-    <main className="min-h-screen bg-[#050505] text-[#f5f5f7]">
-      <header className="border-b border-white/[0.08]">
-        <div className="page-shell flex min-h-20 items-center justify-between gap-6">
-          <Link
-            href="/"
-            aria-label="NOXA home"
-            className="inline-flex min-h-12 items-center transition-opacity hover:opacity-70"
-          >
-            <NoxaLogo className="block h-auto w-[108px]" />
-          </Link>
-          <Link
-            href="/"
-            className="text-sm text-white/55 transition-colors hover:text-white"
-          >
-            Back to website
-          </Link>
+    <div className="nx-doc">
+      <Chrome locale="en" legal/>
+      <main>
+        <div className="nx-doc-hero">
+          <div className="page-shell">
+            <p className="eyebrow">{eyebrow}</p>
+            <h1>{title}</h1>
+            <p className="mt-5 text-sm text-white/80">Last updated: {updated}</p>
+          </div>
         </div>
-      </header>
-
       <div className="page-shell py-16 sm:py-20 lg:grid lg:grid-cols-[240px_minmax(0,760px)] lg:gap-20 lg:py-28">
         <aside className="hidden lg:block">
           <nav className="sticky top-28 border-l border-white/10 pl-5" aria-label={`${title} sections`}>
@@ -55,7 +46,7 @@ export function LegalDocument({
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="block text-sm leading-5 text-white/40 transition-colors hover:text-white"
+                  className="block text-sm leading-5 text-white/70 transition-colors hover:text-white"
                 >
                   {section.title}
                 </a>
@@ -65,12 +56,7 @@ export function LegalDocument({
         </aside>
 
         <article>
-          <p className="eyebrow">{eyebrow}</p>
-          <h1 className="max-w-3xl text-[clamp(3.2rem,12vw,6.7rem)] font-semibold leading-[0.9] tracking-[-0.07em]">
-            {title}
-          </h1>
-          <p className="mt-5 text-sm text-white/38">Last updated: {updated}</p>
-          <div className="mt-9 max-w-2xl text-base leading-8 text-white/62 sm:text-lg">
+          <div className="max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
             {intro}
           </div>
 
@@ -84,7 +70,7 @@ export function LegalDocument({
                 <h2 className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">
                   {section.title}
                 </h2>
-                <div className="legal-copy mt-5 space-y-5 text-[0.98rem] leading-7 text-white/58 sm:text-base sm:leading-8">
+                <div className="legal-copy mt-5 space-y-5 text-[0.98rem] leading-7 text-white/75 sm:text-base sm:leading-8">
                   {section.content}
                 </div>
               </section>
@@ -93,19 +79,8 @@ export function LegalDocument({
         </article>
       </div>
 
-      <footer className="border-t border-white/[0.08] py-8">
-        <div className="page-shell flex flex-col gap-4 text-sm text-white/42 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 NOXA · S. KARAKETIDIS</p>
-          <div className="flex gap-5">
-            <Link href="/privacy" className="transition-colors hover:text-white">
-              Privacy
-            </Link>
-            <Link href="/terms" className="transition-colors hover:text-white">
-              Terms
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </main>
+      </main>
+      <Footer locale="en"/>
+    </div>
   );
 }

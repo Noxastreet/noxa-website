@@ -1,3 +1,4 @@
+import { Footer } from "../scenes/Coast";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -12,7 +13,7 @@ import styles from "./EventDetailPage.module.css";
 
 const SUPABASE_URL = "https://qrouwtqsqrfeeeppyeru.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_vR9wivNa_fIb0QKmqua6Wg_H_7OPvUk";
-const NOXA_EVENT_FALLBACK = "radial-gradient(circle at 78% 24%, rgba(200,16,46,.28), transparent 32%), linear-gradient(135deg,#111114 0%,#08080a 46%,#050505 100%)";
+const NOXA_EVENT_FALLBACK = "url(/scenes/port.webp)";
 const NOXA_STORY_FALLBACK = "/media/noxa-story-fallback.jpg";
 
 const CATEGORY_LABELS: Record<"en" | "el", Record<string, string>> = {
@@ -317,6 +318,7 @@ export async function EventDetailPage({ slug, locale }: { slug: string; locale: 
           </div>
         </section>
       </main>
+      <Footer locale={locale}/>
     </div>
   );
 }

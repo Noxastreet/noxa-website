@@ -19,14 +19,16 @@ const businessRoute = read("src/app/business/page.tsx");
 const featureRoute = read("src/app/[feature]/page.tsx");
 
 // Public website focus: Events + App + Organizers. Full social/spatial functionality stays in the mobile app.
-expect(websiteHeader.includes('["/meets", "/app", "/organizers"]'), "Public header active roots must be Events + App + Organizers");
-expect(websiteHeader.includes('["Events", `${base}/meets`]'), "Public header must expose Events");
-expect(websiteHeader.includes('["App", `${base}/app`]'), "Public header must expose App");
-expect(websiteHeader.includes('`${base}/organizers`'), "Public header must expose Organizers");
-expect(!websiteHeader.includes('["Map", `${base}/map`]'), "Public header must not expose retired web Map");
-expect(!websiteHeader.includes('"/business"'), "Public header must hide Business");
-expect(!websiteHeader.includes('"/communities"'), "Public header must hide Community");
-expect(websiteHeader.includes("showInstagram={false}"), "Focused public header must hide social navigation");
+const chrome = read("src/components/scenes/Coast.tsx");
+const navigation = read("src/components/scenes/content.ts");
+expect(websiteHeader.includes("<Chrome"), "Website pages must share navigation");
+expect(chrome.includes("[[urls.meets,t.meets],[urls.app,t.app],[urls.organizers,t.org]]"), "Public navigation must expose Meets, App and Organizers");
+for (const path of ["/meets", "/app", "/organizers"]) {
+  expect(navigation.includes(`local + '${path}'`), `Missing localized route ${path}`);
+}
+for (const retired of ["/map", "/business", "/communities", "instagram.com"]) {
+  expect(!(chrome + navigation).includes(retired), `Unexpected public navigation to ${retired}`);
+}
 expect(communityRoute.includes('redirect("/meets")'), "Community directory route must temporarily redirect to Meets");
 expect(businessRoute.includes('redirect("/organizers")'), "Business route must redirect to Organizers");
 expect(featureRoute.includes('feature === "routes"') && featureRoute.includes('redirect("/app")'), "Routes must resolve into App");

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { type FormEvent, useRef, useState } from "react";
 
-import { NoxaLogo } from "@/components/brand/NoxaLogo";
+import { Chrome, Footer } from "../scenes/Coast";
 import type { Locale } from "@/i18n/landing-copy";
 
 import styles from "./RadarSubmitForm.module.css";
@@ -70,36 +70,36 @@ const copy = {
   el: {
     back: "← NOXA Meets",
     eyebrow: "ΠΡΟΣΘΗΚΗ EVENT · ΕΛΛΑΔΑ",
-    title: "Πρόσθεσε το event σου.",
-    intro: "Οι υποβολές event στο NOXA είναι για Crews και Business/Partners που δραστηριοποιούνται στην Ελλάδα. Στείλε την επίσημη πηγή και τα στοιχεία. Το NOXA ελέγχει κάθε υποβολή πριν εμφανιστεί στα Meets.",
-    noticeTitle: "Μόνο Crew ή Business/Partner.",
-    noticeBody: "Η φόρμα δεν δημοσιεύει άμεσα. Το NOXA επιβεβαιώνει τον publisher και την πηγή πριν τη δημοσίευση.",
+    title: "Νέα συνάντηση.",
+    intro: "Στείλε μας τα στοιχεία και την επίσημη ανακοίνωση της συνάντησής σου στην Ελλάδα.",
+    noticeTitle: "Για λέσχες και επιχειρήσεις",
+    noticeBody: "Η ομάδα του NOXA ελέγχει κάθε καταχώριση πριν τη δημοσίευση.",
     crewCta: "Καταχώρισε ή δες το Crew σου",
     businessCta: "Business & Partners",
-    publisherType: "Τύπος publisher",
-    eventName: "Όνομα event",
+    publisherType: "Τύπος διοργανωτή",
+    eventName: "Τίτλος εκδήλωσης",
     type: "Τύπος",
     date: "Ημερομηνία & ώρα",
     country: "Χώρα",
     city: "Πόλη",
     location: "Τοποθεσία",
-    publisher: "Όνομα Crew / Business",
-    source: "Επίσημη πηγή event",
-    sourceHelp: "Χρησιμοποίησε την επίσημη σελίδα Crew, Business/Partner, venue ή event για το συγκεκριμένο event.",
-    details: "Στοιχεία event",
+    publisher: "Όνομα λέσχης ή επιχείρησης",
+    source: "Επίσημη ανακοίνωση",
+    sourceHelp: "Βάλε σύνδεσμο προς τη σελίδα της συγκεκριμένης εκδήλωσης.",
+    details: "Λεπτομέρειες",
     optional: "προαιρετικό",
     detailsPlaceholder: "Πρόγραμμα, κανόνες εισόδου, ώρα συνάντησης, parking, vehicle theme, spectator info…",
-    review: "Το NOXA ελέγχει τον publisher και την πηγή πριν τη δημοσίευση. Μην προσθέτεις στοιχεία που δεν είναι επιβεβαιωμένα.",
-    submit: "Στείλε το event για review",
+    review: "Πριν στείλεις τη φόρμα, έλεγξε ότι η ώρα και η τοποθεσία συμφωνούν με την ανακοίνωση.",
+    submit: "Αποστολή για έλεγχο",
     submitting: "Αποστολή…",
     successEyebrow: "ΤΟ EVENT ΕΛΗΦΘΗ",
-    successTitle: "Το event μπήκε στο NOXA review queue.",
-    success: "Το NOXA θα επιβεβαιώσει publisher, πηγή και στοιχεία πριν γίνει public.",
-    duplicate: "Αυτό το event είναι ήδη published ή βρίσκεται στο NOXA review queue.",
+    successTitle: "Λάβαμε την υποβολή σου.",
+    success: "Η ομάδα μας θα ελέγξει την πηγή και τις λεπτομέρειες πριν από τη δημοσίευση.",
+    duplicate: "Η εκδήλωση έχει ήδη δημοσιευτεί ή βρίσκεται σε έλεγχο.",
     backMeets: "Πίσω στα NOXA Meets",
     another: "Πρόσθεσε άλλο event",
     invalidDate: "Διάλεξε έγκυρη ημερομηνία και ώρα.",
-    generic: "Δεν ήταν δυνατή η αποστολή του event για review.",
+    generic: "Η υποβολή δεν ολοκληρώθηκε. Δοκίμασε ξανά.",
   },
 } as const;
 
@@ -176,12 +176,10 @@ export function RadarSubmitForm({ locale = "en" }: { locale?: Locale }) {
 
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href={base || "/"} aria-label="NOXA home"><NoxaLogo /></Link>
-        <Link className={styles.backLink} href={`${base}/meets`}>{t.back}</Link>
-      </header>
+      <Chrome locale={locale} path="/meets/submit"/>
       <main className={styles.main}>
         <section className={styles.intro}>
+          <Link className={styles.backLink} href={`${base}/meets`}>{t.back}</Link>
           <p className={styles.eyebrow}>{t.eyebrow}</p>
           <h1>{t.title}</h1>
           <p>{t.intro}</p>
@@ -190,10 +188,7 @@ export function RadarSubmitForm({ locale = "en" }: { locale?: Locale }) {
           <div className={styles.notice}>
             <strong>{t.noticeTitle}</strong>
             <span>{t.noticeBody}</span>
-            <div className="mt-2 flex flex-wrap gap-4">
-              <Link className="text-sm font-semibold text-white underline underline-offset-4" href={`${base}/communities`}>{t.crewCta} →</Link>
-              <Link className="text-sm font-semibold text-white underline underline-offset-4" href="/business">{t.businessCta} →</Link>
-            </div>
+            <Link href={`${base}/organizers#guide`}>{locale==="el"?"Οδηγός διοργανωτών":"Organizer guide"}</Link>
           </div>
 
           <label className={styles.field}>
@@ -211,11 +206,11 @@ export function RadarSubmitForm({ locale = "en" }: { locale?: Locale }) {
 
           <div className={styles.twoColumns}>
             <label className={styles.field}><span>{t.country}</span><input readOnly value={locale === "el" ? "Ελλάδα" : "Greece"} /></label>
-            <label className={styles.field}><span>{t.city}</span><input maxLength={100} name="city" placeholder="Thessaloniki" required /></label>
+            <label className={styles.field}><span>{t.city}</span><input maxLength={100} name="city" placeholder={locale==="el"?"Θεσσαλονίκη":"Thessaloniki"} required /></label>
           </div>
 
-          <label className={styles.field}><span>{t.location}</span><input maxLength={180} name="location" placeholder="Venue, track, parking area or meeting point" required /></label>
-          <label className={styles.field}><span>{t.publisher}</span><input maxLength={120} name="publisherName" placeholder="Crew or Business name" required /></label>
+          <label className={styles.field}><span>{t.location}</span><input maxLength={180} name="location" placeholder={locale==="el"?"Χώρος, πίστα ή σημείο συνάντησης":"Venue, track, parking area or meeting point"} required /></label>
+          <label className={styles.field}><span>{t.publisher}</span><input maxLength={120} name="publisherName" placeholder={locale==="el"?"Λέσχη ή επιχείρηση":"Crew or Business name"} required /></label>
           <label className={styles.field}>
             <span>{t.source}</span>
             <input inputMode="url" maxLength={500} name="sourceUrl" placeholder="https://instagram.com/..." required type="url" />
@@ -234,6 +229,7 @@ export function RadarSubmitForm({ locale = "en" }: { locale?: Locale }) {
           </button>
         </form>
       </main>
+      <Footer locale={locale}/>
     </div>
   );
 }

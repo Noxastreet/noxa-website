@@ -452,3 +452,11 @@
     max-width: none;
   }
 }
+.quickRail{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.quickRail .quickCard{border:0;border-top:1px solid #ffffff47;border-radius:0;background:transparent;min-height:100px;padding:18px 4px;box-shadow:none}
+.quickRail .quickCard[aria-pressed=true]{border-color:#f32849;background:#ffffff07}
+.quickCard .quickCardIcon{background:none;color:#fff;width:auto;height:auto}
+.quickRail .quickCard p{color:#bfc0c6;line-height:1.5;font-size:.95rem}
+.quickRail .quickCard strong{font-size:1.21rem;letter-spacing:-.02em}
+.quickRail .quickCardTop small{font-size:.875rem;letter-spacing:.025em;color:#d6d6d7}
+@media(max-width:900px){.mobileDock{border-radius:12px}.mobileDock button{font-size:12px}.quickRail .quickCard{flex-basis:min(72vw,275px)}}

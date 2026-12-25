@@ -1,12 +1,16 @@
 "use client";
 
-import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from "react";
+import { MapPin } from "@phosphor-icons/react/dist/csr/MapPin";
+import { CalendarBlank } from "@phosphor-icons/react/dist/csr/CalendarBlank";
+import { Heart } from "@phosphor-icons/react/dist/csr/Heart";
+import { SlidersHorizontal } from "@phosphor-icons/react/dist/csr/SlidersHorizontal";
+import type { ReactNode, CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from "react";
 
 import styles from "./MeetsDiscovery.module.css";
 
 type DockButtonProps = {
   active?: boolean;
-  icon: string;
+  icon: ReactNode;
   label: string;
   onActivate: () => void;
 };
@@ -87,7 +91,7 @@ export function MobileDiscoveryDock({
   onFilters: () => void;
 }) {
   const t = locale === "el"
-    ? { near: "Κοντά", weekend: "Weekend", saved: "Saved", filters: "Φίλτρα" }
+    ? { near: "Κοντά", weekend: "Σαβ/κο", saved: "Αγαπημένα", filters: "Φίλτρα" }
     : { near: "Near", weekend: "Weekend", saved: "Saved", filters: "Filters" };
 
   return (
@@ -96,10 +100,10 @@ export function MobileDiscoveryDock({
       style={dockHitTestStyle}
       aria-label={locale === "el" ? "Γρήγορη ανακάλυψη" : "Quick discovery"}
     >
-      <DockButton active={nearbyActive} icon="⌖" label={t.near} onActivate={onNearby} />
-      <DockButton active={weekendActive} icon="◫" label={t.weekend} onActivate={onWeekend} />
-      <DockButton active={savedActive} icon="♥" label={`${t.saved}${savedCount ? ` ${savedCount}` : ""}`} onActivate={onSaved} />
-      <DockButton icon="≡" label={t.filters} onActivate={onFilters} />
+      <DockButton active={nearbyActive} icon={<MapPin size={20}/>} label={t.near} onActivate={onNearby} />
+      <DockButton active={weekendActive} icon={<CalendarBlank size={20}/>} label={t.weekend} onActivate={onWeekend} />
+      <DockButton active={savedActive} icon={<Heart size={20}/>} label={`${t.saved}${savedCount ? ` ${savedCount}` : ""}`} onActivate={onSaved} />
+      <DockButton icon={<SlidersHorizontal size={20}/>} label={t.filters} onActivate={onFilters} />
     </nav>
   );
 }

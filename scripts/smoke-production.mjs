@@ -15,6 +15,8 @@ const checks = [
   ["greek-meet-submit", "/el/meets/submit", "text/html"],
   ["privacy", "/privacy", "text/html"],
   ["terms", "/terms", "text/html"],
+  ["support", "/support", "text/html"],
+  ["delete-account", "/delete-account", "text/html"],
   ["health", "/api/health", "application/json"],
   ["robots", "/robots.txt", "text/plain"],
   ["sitemap", "/sitemap.xml", "application/xml"],
@@ -52,7 +54,9 @@ for (const expected of [
   "href=\"/meets/submit\"",
   "/brand/noxa-maps-logo.png",
   "THIS WEEKEND IN GREECE",
-  "The automotive platform for Greece.",
+  "Up for",
+  "a drive?",
+  "/scenes/sithonia-portrait.webp",
   "Discover the app",
 ]) {
   if (!homeHtml.includes(expected)) throw new Error(`Home missing: ${expected}`);
@@ -71,11 +75,11 @@ for (const forbidden of [
 
 const pages = [
   ["meets", "/meets", "Find your next meet."],
-  ["greek-meets", "/el/meets", "Βρες το επόμενο meet σου."],
-  ["app", "/app", "Built for the road, not the browser."],
-  ["greek-app", "/el/app", "Φτιαγμένο για τον δρόμο, όχι για τον browser."],
-  ["organizers", "/organizers", "Put your event in front of the right automotive audience."],
-  ["greek-organizers", "/el/organizers", "Βάλε το event σου μπροστά στο σωστό automotive κοινό."],
+  ["greek-meets", "/el/meets", "Πού πάμε;"],
+  ["app", "/app", "Together at"],
+  ["greek-app", "/el/app", "Μαζί σε κάθε"],
+  ["organizers", "/organizers", "Bring everyone"],
+  ["greek-organizers", "/el/organizers", "Μάζεψε την"],
 ];
 for (const [name, pathname, expected] of pages) {
   const html = await (await fetch(new URL(pathname, baseUrl), { headers: { "User-Agent": userAgent } })).text();
@@ -116,7 +120,7 @@ for (const expected of ["Crew / Community", "Business / Partner", "Crew / Busine
 if (submitHtml.includes("Apply or claim Organizer access")) throw new Error("Add Event still exposes Organizer access");
 
 const greekSubmit = await (await fetch(new URL("/el/meets/submit", baseUrl), { headers: { "User-Agent": userAgent } })).text();
-if (!greekSubmit.includes("Πρόσθεσε το event σου.") || greekSubmit.includes("Submit an event for review.")) {
+if (!greekSubmit.includes("Νέα συνάντηση.") || greekSubmit.includes("Add your event.")) {
   throw new Error("Greek Add Event flow is not localized");
 }
 

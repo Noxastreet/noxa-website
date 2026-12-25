@@ -49,14 +49,14 @@ const copy = {
     view: "View event",
   },
   el: {
-    eyebrow: "ΑΥΤΟ ΤΟ WEEKEND ΣΤΗΝ ΕΛΛΑΔΑ",
+    eyebrow: "ΤΟ ΣΑΒΒΑΤΟΚΥΡΙΑΚΟ ΣΤΗΝ ΕΛΛΑΔΑ",
     title: "Πού θα πας;",
-    body: "Δες τα automotive events αυτού του weekend σε όλη την Ελλάδα.",
-    cta: "Δες αυτό το weekend",
-    empty: "Δεν υπάρχουν ακόμη δημόσια events για αυτό το weekend.",
-    events: "events",
+    body: "Βρες συναντήσεις για αυτοκίνητα και μηχανές σε όλη την Ελλάδα.",
+    cta: "Δες το Σαββατοκύριακο",
+    empty: "Δεν έχουν ανακοινωθεί ακόμη συναντήσεις για αυτό το Σαββατοκύριακο.",
+    events: "συναντήσεις",
     cities: "πόλεις",
-    view: "Δες το event",
+    view: "Δες τη συνάντηση",
   },
 } as const;
 
@@ -68,7 +68,7 @@ function formatDate(value: string, timezone: string | null, locale: Locale) {
   }).format(new Date(value));
 }
 
-async function loadUpcoming(): Promise<Row[]> {
+async function loadUpcoming(): Promise<Row[] | null> {
   const query = new URLSearchParams({
     select: "id,public_slug,title,event_type,starts_at,ends_at,timezone,city,location_text,country_code",
     status: "eq.published",
@@ -82,12 +82,12 @@ async function loadUpcoming(): Promise<Row[]> {
       next: { revalidate: 120 },
     });
 
-    if (!response.ok) return [];
+    if (!response.ok) return null;
 
     const rows = (await response.json()) as Row[];
     return rows.filter((row) => isEventCurrentlyVisible(row.starts_at, row.ends_at));
   } catch {
-    return [];
+    return null;
   }
 }
 
@@ -96,7 +96,7 @@ export async function RadarHomeSpotlight({ locale }: { locale: Locale }) {
   const text = copy[locale];
   const base = locale === "el" ? "/el" : "";
 
-  const weekend = events.filter(
+  const weekend = (events ?? []).filter(
     (event) =>
       event.country_code === "GR" &&
       matchesDateFilter(
@@ -124,13 +124,13 @@ export async function RadarHomeSpotlight({ locale }: { locale: Locale }) {
             </p>
             <h2 id="weekend-heading">{text.title}</h2>
             <p className={styles.body}>{text.body}</p>
-            <div className={styles.weekendStats}>
+            {weekend.length > 0 && <div className={styles.weekendStats}>
               <strong>{weekend.length}</strong>
-              <span>{text.events}</span>
-              <i>·</i>
+              <span>{weekend.length === 1 ? (locale === "el" ? "συνάντηση" : "event") : text.events}</span>
+              {cities.length > 0 && <><i>·</i>
               <strong>{cities.length}</strong>
-              <span>{text.cities}</span>
-            </div>
+              <span>{cities.length === 1 ? (locale === "el" ? "πόλη" : "city") : text.cities}</span></>}
+            </div>}
             {cities.length ? <p className={styles.cityLine}>{cities.slice(0, 5).join(" · ")}</p> : null}
           </div>
 
@@ -139,7 +139,7 @@ export async function RadarHomeSpotlight({ locale }: { locale: Locale }) {
           </Link>
         </Reveal>
 
-        {weekend.length === 0 ? (
+        {events && weekend.length === 0 ? (
           <Reveal delay={0.06}>
             <div className={styles.weekendEmpty}>{text.empty}</div>
           </Reveal>

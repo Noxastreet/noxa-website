@@ -45,7 +45,7 @@ function savedCountry(value: string | undefined) {
   return code && /^[A-Z]{2}$/.test(code) ? code : null;
 }
 
-async function loadEventRows(): Promise<Row[]> {
+async function loadEventRows(): Promise<Row[] | null> {
   const query = new URLSearchParams({
     select: "id,public_slug,country_code,title,title_el,event_type,starts_at,ends_at,timezone,location_text,location_text_el,city,region,organizer_name,source_name,featured,partner_badge,cover_image_url,cover_image_alt,cover_image_alt_el,latitude,longitude,location_precision",
     status: "eq.published",
@@ -57,10 +57,10 @@ async function loadEventRows(): Promise<Row[]> {
       headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
       next: { revalidate: 60 },
     });
-    if (!response.ok) return [];
+    if (!response.ok) return null;
     return await response.json() as Row[];
   } catch {
-    return [];
+    return null;
   }
 }
 
@@ -104,9 +104,9 @@ export async function MeetsDirectoryPage({ locale, initialFilters = {} }: { loca
     cookies(),
     loadEventRows(),
   ]);
-  const events = localizeEvents(rows, locale);
+  const events = localizeEvents(rows ?? [], locale);
   const detectedCountryCode = savedCountry(cookieStore.get("noxa_country")?.value)
     ?? requestHeaders.get("x-vercel-ip-country")
     ?? fallbackCountry(requestHeaders.get("accept-language"));
-  return <MeetsDirectory detectedCountryCode={detectedCountryCode} events={events} initialFilters={initialFilters} locale={locale} />;
+  return <MeetsDirectory unavailable={rows===null} detectedCountryCode={detectedCountryCode} events={events} initialFilters={initialFilters} locale={locale} />;
 }

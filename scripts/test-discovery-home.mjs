@@ -1,40 +1,32 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 
-const landing = fs.readFileSync("src/components/culture/CultureLandingV2.tsx", "utf8");
-const rail = fs.readFileSync("src/components/culture/HomepageDiscoveryRail.tsx", "utf8");
-const railCss = fs.readFileSync("src/components/culture/HomepageDiscoveryRail.module.css", "utf8");
+const read = path => fs.readFileSync("src/components/" + path, "utf8");
+const landing = read("LandingPage.tsx");
+const coast = read("scenes/Coast.tsx");
+const drive = read("scenes/Drive.tsx");
+const css = read("scenes/sithonia.css");
+const content = read("scenes/content.ts");
 const layout = fs.readFileSync("src/app/layout.tsx", "utf8");
 
-assert.match(landing, /The automotive platform for Greece\./);
-assert.match(landing, /Η automotive πλατφόρμα για την Ελλάδα\./);
-assert.match(landing, /HomepageDiscoveryRail/);
-assert.match(landing, /RadarHomeSpotlight/);
-assert.match(landing, /AppShowcase/);
-assert.match(landing, /Discover the app/);
-assert.match(landing, /Δες το app/);
-assert.equal(landing.includes("HomepageMapPreview"), false);
-assert.equal(landing.includes("Open NOXA Map"), false);
-assert.equal(landing.includes("BUSINESS & PARTNERS"), false);
-assert.equal(landing.includes("CulturePromoSection"), false);
-assert.equal(landing.includes("WaitlistForm"), false);
-
-assert.ok(rail.includes('`${base}/meets`'), "Discovery rail must link to Meets");
-assert.ok(rail.includes('`${base}/app`'), "Discovery rail must link to App");
-assert.match(rail, /CAR & MOTO EVENTS/);
-assert.match(rail, /NOXA APP/);
-assert.equal(rail.includes("/map"), false);
-assert.equal(rail.includes("/communities"), false);
-assert.equal(rail.includes("/business"), false);
-assert.equal(rail.includes("/organizers"), false);
-assert.equal(rail.includes("/meets/submit"), false);
-
-assert.match(railCss, /grid-template-columns:\s*repeat\(2,/);
-assert.match(railCss, /scroll-snap-type:\s*x mandatory/);
-assert.match(railCss, /scroll-snap-align:\s*start/);
-assert.match(railCss, /@media \(max-width: 900px\)/);
-
+assert.match(landing, /<Coast/);
+assert.match(landing, /<RadarHomeSpotlight/);
+for (const phrase of ["Up for", "a drive?", "Πάμε", "βόλτα;", "Discover the app", "Γνώρισε την εφαρμογή"]) {
+  assert.ok(content.includes(phrase), "Missing home copy " + phrase);
+}
+for (const section of ["<Cinematography", "NOXA Live Drive", "href={urls.app}", "href={urls.meets}", "href={urls.submit}", "<BetaSheet", "prefers-reduced-motion"]) {
+  assert.ok(coast.includes(section), "Missing home integration " + section);
+}
+for (const retired of ["HomepageMapPreview", "Open NOXA Map", "BUSINESS & PARTNERS", "CulturePromoSection", "WaitlistForm", "/map", "/communities", "/business"]) {
+  assert.ok(!(landing + coast + content).includes(retired), "Unexpected home feature " + retired);
+}
+for (const asset of ["sithonia.webp","sithonia-portrait.webp","sithonia-aerial.webp"]) {
+  assert.ok(drive.includes("/scenes/"+asset) && fs.existsSync("public/scenes/"+asset));
+}
+assert.ok(!drive.includes("navigator.geolocation"), "Demo must not request location");
+assert.match(drive, /IntersectionObserver/);
+assert.match(css, /prefers-reduced-motion/);
+assert.match(css, /max-width:\s*800px/);
 assert.match(layout, /NOXA — Automotive Platform for Greece/);
 assert.match(layout, /Discover car and moto events across Greece and meet the NOXA app/);
-
 console.log("NOXA Discovery homepage fixtures passed.");

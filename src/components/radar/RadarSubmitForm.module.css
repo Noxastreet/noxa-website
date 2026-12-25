@@ -304,3 +304,29 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.page{background:#0b0c0e;font-family:"Inter Variable",sans-serif}
+.page .main{width:100%;max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start}
+.main .intro{overflow:hidden;position:sticky;top:0;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:end;max-width:none;padding:120px 4vw 10vh}
+.main .intro:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#050609f2,transparent 90%),url(/scenes/port.webp) 66% center/cover;animation:nx-approach 3.6s ease-out both}
+@keyframes nx-approach{from{transform:scale(1.065)}to{transform:none}}
+.main .intro h1,.page .successCard h1{font-weight:810;font-style:italic;font-variation-settings:'opsz' 32;letter-spacing:-.01em;font-size:clamp(48px,6vw,108px);line-height:1.03;text-wrap:balance}
+.main .backLink{margin-bottom:24px}
+.main .intro .eyebrow,.main .backLink,.main .intro p:last-child{color:#fff}
+.main .intro p:last-child{max-width:30em;font-size:clamp(16px,1.3vw,22px)}
+.main .form{margin:0 auto;width:min(100%,820px);padding:calc(112px + env(safe-area-inset-top)) 4vw 80px;border:0;border-radius:0;background:none;gap:23px}
+.main .notice{border:none;background:none;border-left:3px solid #c8102e;border-radius:0;padding:0 0 0 18px}
+.main .notice strong{font-size:1.27rem;letter-spacing:-.015em}
+.main .notice a{display:inline-flex;min-height:40px;align-items:center;text-decoration:underline;text-underline-offset:4px;font-size:.94rem}
+.main .field>span{font-size:1rem;letter-spacing:-.01em;text-transform:none;font-weight:580}
+.main .field input,.main .field textarea,.main .field select{background:#151619;color:white;font-size:16px;min-width:0;border-radius:8px;border-color:#ffffff30}
+.main .field small,.main .reviewNote p,.main .notice span{font-size:.93rem;line-height:1.5;color:#bbbcc2}
+.main .field input:focus,.main .field textarea:focus,.main .field select:focus{border-color:white;outline:1px solid white;box-shadow:none}
+.main .submitButton{border-radius:9px;box-shadow:none;background:#c8102e;font-size:1.06rem}
+@media(max-width:980px){
+  .page .main{display:block}
+  .main .intro{position:relative;min-height:420px;padding:96px 5vw 38px}
+  .main .intro h1{font-size:clamp(42px,11vw,68px)}
+  .main .form{padding:36px 5vw 60px}
+}
+@media(prefers-reduced-motion:reduce){.main .intro:before{animation:none}}

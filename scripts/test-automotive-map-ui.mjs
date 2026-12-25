@@ -9,9 +9,9 @@ const [packageText, mapUi, mapCss, mapTheme, homepageMap, homepageCanvas, homepa
   readFile("src/components/map/HomepageMapPreview.tsx", "utf8"),
   readFile("src/components/map/HomepageMapCanvas.tsx", "utf8"),
   readFile("src/components/map/HomepageMapPreview.module.css", "utf8"),
-  readFile("src/components/culture/CultureLandingV2.tsx", "utf8"),
+  readFile("src/components/scenes/Coast.tsx", "utf8"),
   readFile("next.config.ts", "utf8"),
-  readFile("src/components/navigation/WebsiteHeader.tsx", "utf8"),
+  readFile("src/components/scenes/content.ts", "utf8"),
   readFile("src/app/map/page.tsx", "utf8"),
   readFile("src/app/el/map/page.tsx", "utf8"),
   readFile("scripts/copy-maplibre-worker.mjs", "utf8"),
@@ -58,12 +58,12 @@ assert.ok(mapCss.includes("@media (max-width: 900px)"), "map must have a dedicat
 for (const glyph of ["⚑", "⌁", "⌖"]) assert.ok(!homepageMap.includes(glyph), `legacy homepage map preview must not use ${glyph} as a POI icon`);
 assert.ok(homepageMapCss.includes("61svh"), "legacy homepage map preview styles must remain valid while the component is retained");
 assert.ok(!landing.includes("<HomepageMapPreview locale={locale} />"), "homepage must no longer expose the public web map preview");
-assert.ok(landing.includes("<AppShowcase locale={locale} />"), "homepage must hand users off to the mobile app presentation");
+assert.ok(landing.includes("href={urls.app}"), "homepage must hand users off to the mobile app presentation");
 
 assert.ok(nextConfig.includes("https://tiles.openfreemap.org"), "CSP must allow the OpenFreeMap tile host");
 assert.ok(nextConfig.includes("geolocation=(self)"), "geolocation must be restricted to NOXA itself");
-assert.ok(!websiteHeader.includes('["Map", `${base}/map`]'), "website navigation must not expose the retired public Map route");
-assert.ok(websiteHeader.includes('["App", `${base}/app`]'), "website navigation must expose the App route");
+assert.ok(!websiteHeader.includes("local + '/map'"), "website navigation must not expose the retired public Map route");
+assert.ok(websiteHeader.includes("local + '/app'"), "website navigation must expose the App route");
 assert.ok(mapPage.includes('permanentRedirect("/app")'), "legacy English map route must redirect to the App page");
 assert.ok(greekMapPage.includes('permanentRedirect("/el/app")'), "legacy Greek map route must redirect to the localized App page");
 

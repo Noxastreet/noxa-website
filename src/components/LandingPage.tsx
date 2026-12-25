@@ -1,6 +1,7 @@
-import { CultureLandingV2 } from "@/components/culture/CultureLandingV2";
 import type { Locale } from "@/i18n/landing-copy";
+import { Coast } from "./scenes/Coast";
+import { RadarHomeSpotlight } from "./culture/RadarHomeSpotlight";
 
 export function LandingPage({ locale }: { locale: Locale }) {
-  return <CultureLandingV2 locale={locale} />;
+  return <Coast locale={locale}><RadarHomeSpotlight locale={locale}/></Coast>;
 }

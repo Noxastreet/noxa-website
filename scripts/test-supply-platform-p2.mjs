@@ -31,17 +31,18 @@ for (const path of retiredRoutes) {
 
 const businessRoute = fs.readFileSync("src/app/business/page.tsx", "utf8");
 const businessPage = fs.readFileSync("src/components/business/BusinessPartnersPage.tsx", "utf8");
-const header = fs.readFileSync("src/components/navigation/WebsiteHeader.tsx", "utf8");
-const homepage = fs.readFileSync("src/components/culture/CultureLandingV2.tsx", "utf8");
+const header = fs.readFileSync("src/components/scenes/content.ts", "utf8");
+const homepage = fs.readFileSync("src/components/LandingPage.tsx", "utf8");
 
 assert.match(businessRoute, /redirect\("\/organizers"\)/);
 assert.match(businessPage, /Featured Partners/);
 assert.match(businessPage, /Business Categories/);
-assert.equal(header.includes('["Business"'), false);
-assert.equal(header.includes('`${base}/organizers`'), true);
+assert.equal(header.includes("local + '/business'"), false);
+assert.equal(header.includes("local + '/organizers'"), true);
 assert.equal(homepage.includes("BUSINESS & PARTNERS"), false);
 assert.match(homepage, /RadarHomeSpotlight/);
-assert.match(homepage, /AppShowcase/);
+assert.match(homepage, /<Coast/);
+assert.ok(fs.readFileSync("src/components/scenes/Coast.tsx", "utf8").includes("href={urls.app}"));
 assert.equal(homepage.includes("HomepageMapPreview"), false);
 
 console.log("Organizer public landing and retired profile route fixtures passed.");
