@@ -238,7 +238,7 @@ export function MeetsDirectory({
     explore: "Ημερολόγιο",
     upcoming: "UPCOMING EVENTS",
     sectionTitle: "Ημερολόγιο",
-    sectionBody: "Today, αυτό το weekend, κοντά σου ή από τα saved σου — χωρίς περιττό ψάξιμο.",
+    sectionBody: "Διάλεξε ημερομηνία ή δες τι γίνεται κοντά σου.",
     add: "Προσθήκη",
     search: "Αναζήτηση",
     searchPlaceholder: "Εκδήλωση, διοργανωτής ή πόλη",
@@ -246,22 +246,22 @@ export function MeetsDirectory({
     city: "Πόλη",
     type: "Τύπος",
     all: "Όλα",
-    car: "Cars",
-    moto: "Moto",
-    motorsport: "Motorsport",
+    car: "Αυτοκίνητα",
+    moto: "Μηχανές",
+    motorsport: "Αγώνες",
     allCities: "Όλες οι πόλεις",
     noCities: "Δεν υπάρχουν πόλεις",
     noEvents: "Δεν βρέθηκαν συναντήσεις.",
     noEventsBody: "Δοκίμασε άλλη ημερομηνία, πόλη ή κατηγορία.",
     savedEmpty: "Δεν έχεις αποθηκεύσει κάποια προσεχή συνάντηση.",
-    nearbyEmpty: `Δεν βρέθηκαν events σε ${NEARBY_RADIUS_KM} km με αυτά τα φίλτρα.`,
+    nearbyEmpty: `Δεν βρέθηκαν συναντήσεις σε ${NEARBY_RADIUS_KM} km με αυτά τα φίλτρα.`,
     view: "Λεπτομέρειες",
     reset: "Καθαρισμός φίλτρων",
-    found: "events",
-    nextUp: "NEXT UP",
-    featured: "FEATURED",
+    found: "αποτελέσματα",
+    nextUp: "ΕΠΟΜΕΝΗ",
+    featured: "ΞΕΧΩΡΙΖΕΙ",
     hostedBy: "Διοργάνωση",
-    discoverIn: "Discover in",
+    discoverIn: "Ανακάλυψε",
     today: "Σήμερα",
     tomorrow: "Αύριο",
     weekend: "Σαββατοκύριακο",
@@ -269,30 +269,30 @@ export function MeetsDirectory({
     allUpcoming: "Όλες οι ημερομηνίες",
     happening: "ΤΩΡΑ",
     todayState: "ΣΗΜΕΡΑ",
-    weekendState: "WEEKEND",
-    followCity: (name: string) => `Ενημέρωσέ με για νέα events στο ${name}`,
+    weekendState: "ΣΑΒΒΑΤΟΚΥΡΙΑΚΟ",
+    followCity: (name: string) => `Νέες συναντήσεις στην περιοχή ${name}`,
     quick: "ΓΡΗΓΟΡΗ ΑΝΑΚΑΛΥΨΗ",
     quickHint: "Διάλεξε πώς θέλεις να ψάξεις.",
     near: "Κοντά μου",
-    nearBody: `Events έως ${NEARBY_RADIUS_KM} km. Η τοποθεσία μένει στη συσκευή σου.`,
+    nearBody: `Συναντήσεις σε ακτίνα ${NEARBY_RADIUS_KM} km. Η τοποθεσία μένει στη συσκευή σου.`,
     locating: "Εύρεση τοποθεσίας…",
     locationError: "Δεν ήταν δυνατή η πρόσβαση στην τοποθεσία.",
-    nearbyReady: `Δείχνουμε events έως ${NEARBY_RADIUS_KM} km από εσένα.`,
-    clearNear: "Όλα τα events",
+    nearbyReady: `Συναντήσεις σε ακτίνα ${NEARBY_RADIUS_KM} km από εσένα.`,
+    clearNear: "Όλες οι συναντήσεις",
     saved: "Αποθηκευμένα",
     savedBody: "Οι συναντήσεις που κράτησες για αργότερα.",
     forYou: "ΓΙΑ ΕΣΕΝΑ",
     recTitle: "Προτάσεις με βάση τα ενδιαφέροντά σου.",
-    recBody: "Χρησιμοποιούμε μόνο τα saved σου, τα φίλτρα και — αν το επέλεξες — την τοποθεσία της συσκευής σου.",
+    recBody: "Οι προτάσεις βασίζονται στις αποθηκευμένες συναντήσεις, στα φίλτρα και, αν το επέλεξες, στην τοποθεσία σου.",
   } : {
     eyebrow: "NOXA MEETS",
     title: "Find your next meet.",
     body: "Car meets, motorcycle rides and motorsport across Greece. Pick a date and see who’s heading out.",
-    explore: "Explore Events",
+    explore: "Event calendar",
     upcoming: "UPCOMING EVENTS",
     sectionTitle: "Event calendar",
     sectionBody: "Today, this weekend, near you or from your saved list — without digging through noise.",
-    add: "Add Event",
+    add: "Add a meet",
     search: "Search",
     searchPlaceholder: "Event, organizer or city",
     country: "Country",
@@ -304,7 +304,7 @@ export function MeetsDirectory({
     motorsport: "Motorsport",
     allCities: "All cities",
     noCities: "No cities yet",
-    noEvents: "No events match these filters.",
+    noEvents: "No meets found.",
     noEventsBody: "Try another date, city or category.",
     savedEmpty: "You do not have any saved upcoming events yet.",
     nearbyEmpty: `No events were found within ${NEARBY_RADIUS_KM} km with these filters.`,
@@ -423,9 +423,20 @@ export function MeetsDirectory({
           <div className={styles.shell}>
             <div className={styles.sectionIntro}>
               <h2>{t.sectionTitle}</h2>
-              <p aria-live="polite">{countryLabel}{selectedCity==="all"?"":" · "+selectedCity}{unavailable?"":" · "+visible.length+" "+(locale==="el"?(visible.length===1?"εκδήλωση":"εκδηλώσεις"):(visible.length===1?"event":"events"))}</p>
+              <p aria-live="polite">{countryLabel}{selectedCity==="all"?"":" · "+selectedCity}{unavailable || !events.length?"":" · "+visible.length+" "+(locale==="el"?(visible.length===1?"εκδήλωση":"εκδηλώσεις"):(visible.length===1?"event":"events"))}</p>
             </div>
 
+            {unavailable && <div className={styles.empty} role="status">
+              <strong>{locale==="el"?"Το ημερολόγιο δεν φορτώθηκε.":"The calendar could not load."}</strong>
+              <button type="button" onClick={()=>window.location.reload()}>{locale==="el"?"Νέα προσπάθεια":"Try again"}</button>
+            </div>}
+            {!unavailable && !events.length && !hasActiveFilters && <div className={styles.invitation}>
+              <div>
+                <h3>{locale==="el"?"Κανονίζετε συνάντηση;":"Planning a meet?"}</h3>
+                <p>{locale==="el"?"Δεν έχουν ανακοινωθεί ακόμη συναντήσεις. Στείλε μας τη δική σου για να τη δει η παρέα.":"There are no upcoming listings yet. Send us the details of your next meet so others can find it."}</p>
+              </div>
+              <Link href={locale==="el"?"/el/meets/submit":"/meets/submit"}>{locale==="el"?"Πρόσθεσε συνάντηση":"List your event"}<Plus size={19}/></Link>
+            </div>}
             <section className={discovery.quickSection} aria-label={t.quick}>
 
               <div className={discovery.quickRail}>
@@ -434,11 +445,11 @@ export function MeetsDirectory({
                   <span><strong>{t.near}</strong><p>{locationState === "loading" ? t.locating : t.nearBody}</p></span>
                 </button>
                 <button type="button" className={`${discovery.quickCard} ${dateFilter === "weekend" && personalMode === "all" ? discovery.quickCardActive : ""}`} aria-pressed={dateFilter === "weekend" && personalMode === "all"} onClick={activateWeekend}>
-                  <span className={discovery.quickCardTop}><span className={discovery.quickCardIcon} aria-hidden="true"><CalendarBlank size={22}/></span><small>{weekendEvents.length}</small></span>
+                  <span className={discovery.quickCardTop}><span className={discovery.quickCardIcon} aria-hidden="true"><CalendarBlank size={22}/></span>{countryEvents.length>0 && <small>{weekendEvents.length}</small>}</span>
                   <span><strong>{t.weekend}</strong><p>{locale === "el" ? "Δες το πρόγραμμα του Σαββατοκύριακου." : "Everything happening this weekend in your selected area."}</p></span>
                 </button>
                 <button type="button" className={`${discovery.quickCard} ${personalMode === "saved" ? discovery.quickCardActive : ""}`} aria-pressed={personalMode === "saved"} onClick={activateSaved}>
-                  <span className={discovery.quickCardTop}><span className={discovery.quickCardIcon} aria-hidden="true"><Heart size={22}/></span><small>{savedIds.length}</small></span>
+                  <span className={discovery.quickCardTop}><span className={discovery.quickCardIcon} aria-hidden="true"><Heart size={22}/></span>{savedIds.length>0 && <small>{savedIds.length}</small>}</span>
                   <span><strong>{t.saved}</strong><p>{t.savedBody}</p></span>
                 </button>
               </div>
@@ -490,7 +501,7 @@ export function MeetsDirectory({
                   </div>
                 </div>
                 <div className={styles.filterFooter}>
-                  <span>{visible.length} {t.found}</span>
+                  <span>{events.length>0 && <>{visible.length} {t.found}</>}</span>
                   {hasActiveFilters ? <button className={styles.resetButton} type="button" onClick={resetFilters}>{t.reset}</button> : null}
                 </div>
               </div>
@@ -586,7 +597,7 @@ export function MeetsDirectory({
                   <SavedEventButton eventId={event.id} locale={locale} compact />
                 </div>
               </article>;
-            })}</div> : lead ? null : unavailable ? <div className={styles.empty} role="status"><strong>{locale==="el"?"Το ημερολόγιο δεν φορτώθηκε.":"The calendar could not load."}</strong><button type="button" onClick={()=>window.location.reload()}>{locale==="el"?"Νέα προσπάθεια":"Try again"}</button></div> : <div className={styles.empty}><strong>{personalMode === "saved" ? t.savedEmpty : personalMode === "nearby" ? t.nearbyEmpty : t.noEvents}</strong><p>{personalMode==="saved"?(locale==="el"?"Πάτησε την καρδιά σε μια συνάντηση για να τη βρεις εδώ.":"Tap the heart on an event to keep it here."):hasActiveFilters?t.noEventsBody:locale==="el"?"Μόλις εγκριθεί η επόμενη συνάντηση, θα τη βρεις εδώ.":"New meets appear here as soon as they’re approved."}</p>{!hasActiveFilters&&<Link href={locale==="el"?"/el/meets/submit":"/meets/submit"}>{locale==="el"?"Πρόσθεσε συνάντηση":"List your event"}</Link>}{hasActiveFilters ? <button type="button" onClick={resetFilters}>{t.reset}</button> : null}</div>}
+            })}</div> : lead || unavailable || (!events.length && !hasActiveFilters) ? null : <div className={styles.empty}><strong>{personalMode === "saved" ? t.savedEmpty : personalMode === "nearby" ? t.nearbyEmpty : t.noEvents}</strong><p>{personalMode==="saved"?(locale==="el"?"Πάτησε την καρδιά σε μια συνάντηση για να τη βρεις εδώ.":"Tap the heart on an event to keep it here."):hasActiveFilters?t.noEventsBody:locale==="el"?"Μόλις εγκριθεί η επόμενη συνάντηση, θα τη βρεις εδώ.":"New meets appear here as soon as they’re approved."}</p>{!hasActiveFilters&&<Link href={locale==="el"?"/el/meets/submit":"/meets/submit"}>{locale==="el"?"Πρόσθεσε συνάντηση":"List your event"}</Link>}{hasActiveFilters ? <button type="button" onClick={resetFilters}>{t.reset}</button> : null}</div>}
           </div>
         </section>
       </main>

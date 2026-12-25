@@ -136,6 +136,8 @@ async function loadRelatedEvents(event: EventRow): Promise<RelatedEvent[]> {
     select: "id,public_slug,title,title_el,event_type,starts_at,ends_at,timezone,location_text,location_text_el,city,region,country_code,latitude,longitude,location_precision",
     status: "eq.published",
     country_code: `eq.${event.country_code}`,
+    // Keep past listings from filling the row limit. The final check still handles exact end times.
+    or: `(starts_at.gte.${new Date(Date.now() - 86400000).toISOString().slice(0,10)},ends_at.gte.${new Date().toISOString().slice(0,10)})`,
     order: "starts_at.asc",
     limit: "80",
   });

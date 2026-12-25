@@ -49,6 +49,8 @@ async function loadEventRows(): Promise<Row[] | null> {
   const query = new URLSearchParams({
     select: "id,public_slug,country_code,title,title_el,event_type,starts_at,ends_at,timezone,location_text,location_text_el,city,region,organizer_name,source_name,featured,partner_badge,cover_image_url,cover_image_alt,cover_image_alt_el,latitude,longitude,location_precision",
     status: "eq.published",
+    // Keep past listings from filling the row limit. The final check still handles exact end times.
+    or: `(starts_at.gte.${new Date(Date.now() - 86400000).toISOString().slice(0,10)},ends_at.gte.${new Date().toISOString().slice(0,10)})`,
     order: "starts_at.asc",
     limit: "500",
   });

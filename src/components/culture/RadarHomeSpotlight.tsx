@@ -28,6 +28,7 @@ type Row = {
   id: string;
   public_slug: string;
   title: string;
+  title_el: string | null;
   event_type: string;
   starts_at: string;
   ends_at: string | null;
@@ -70,8 +71,11 @@ function formatDate(value: string, timezone: string | null, locale: Locale) {
 
 async function loadUpcoming(): Promise<Row[] | null> {
   const query = new URLSearchParams({
-    select: "id,public_slug,title,event_type,starts_at,ends_at,timezone,city,location_text,country_code",
+    select: "id,public_slug,title,title_el,event_type,starts_at,ends_at,timezone,city,location_text,country_code",
     status: "eq.published",
+    country_code: "eq.GR",
+    // Keep past listings from filling the row limit. The final check still handles exact end times.
+    or: `(starts_at.gte.${new Date(Date.now() - 86400000).toISOString().slice(0,10)},ends_at.gte.${new Date().toISOString().slice(0,10)})`,
     order: "starts_at.asc",
     limit: "100",
   });
@@ -157,7 +161,7 @@ export async function RadarHomeSpotlight({ locale }: { locale: Locale }) {
                   <span>{formatDate(event.starts_at, event.timezone, locale)}</span>
                   <span>{CATEGORY[event.event_type] ?? "EVENT"}</span>
                 </div>
-                <h3>{event.title}</h3>
+                <h3>{locale==="el" ? event.title_el?.trim() || event.title : event.title}</h3>
                 <p>{event.city ?? event.location_text ?? event.country_code}</p>
                 <span className={styles.cardLink}>{text.view} →</span>
               </Link>

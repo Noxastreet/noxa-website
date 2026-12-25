@@ -15,3 +15,8 @@
 .feed .empty p{color:#b6b7bb;margin:0}
 .feed .empty a,.feed .empty button{font-size:1rem;padding:13px 20px;border-radius:8px;background:#c8102e;font-weight:650;color:white}
 @media(max-width:600px){.feed .sectionIntro{display:grid;grid-template-columns:1fr;margin-bottom:14px;gap:6px}.feed .empty{padding:24px 12px}}
+.invitation{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(28px,4vw,70px);margin:24px 0 42px;background:linear-gradient(90deg,rgba(8,9,10,.88),rgba(8,9,10,.52)),url('/scenes/gather.webp') center 46%/cover}
+.invitation h3{font-size:clamp(30px,3.8vw,62px);font-weight:795;font-style:italic;letter-spacing:-.02em;line-height:1.04}
+.invitation p{max-width:49ch;margin:15px 0 0;font-size:clamp(16px,1.3vw,20px);line-height:1.5;color:#eee}
+.invitation a{display:flex;align-items:center;gap:14px;padding:15px 20px;white-space:nowrap;border-radius:8px;background:#c8102e;font-weight:650;color:white}
+@media(max-width:800px){.invitation{flex-direction:column;align-items:start;background-position:72% center}.invitation a{font-size:15px}.invitation h3{overflow-wrap:anywhere}}

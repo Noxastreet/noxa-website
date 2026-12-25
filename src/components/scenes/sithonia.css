@@ -94,7 +94,7 @@
 .nx .driver span{position:absolute;left:clamp(24px,2.3vw,40px);top:0;transform:translateY(-50%);background:var(--red);padding:.38em .8em;border-radius:6px;font-size:.95rem;font-weight:680;letter-spacing:-.02em}
 .nx .hero,.nx .app-story{position:relative;height:var(--frame);overflow:clip}
 .nx .center-lockup{width:100%;position:absolute;top:34.25%;left:0;transform:translate3d(0,calc(-.49 * var(--title-height) + var(--copy-shift,0px)),0);opacity:var(--copy-fade);text-align:center;--title-height:min(14.8vw,25.9vh)}
-.nx .lang-en .center-lockup{--title-height:min(13.45vw,24vh)}
+.nx.lang-en .center-lockup{--title-height:min(13.45vw,24vh)}
 .nx .headline-in h1,.nx .display{font-weight:835;font-style:italic;line-height:1;letter-spacing:-.002em;font-variation-settings:'opsz' 32;color:#fff}
 .nx .headline-in h1{font-size:var(--title-height);transform:scaleX(.867) skew(-2deg);word-spacing:.018em;white-space:nowrap;padding-right:.015em;text-shadow:0 2px 25px #0b112015}
 .nx .headline-in h1 span{display:inline-block;white-space:pre;animation:open-type 1.12s var(--ease) both}
@@ -125,7 +125,7 @@
 .nx .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:clamp(.78rem,1vw,1.08rem);font-weight:690}
 .nx .display{font-size:clamp(3.2rem,min(7.5vw,13.2vh),10.75rem);font-weight:805;letter-spacing:-.009em;line-height:1.04;margin:.25em 0;white-space:nowrap}
 .nx .app-copy .display{font-size:clamp(3.2rem,min(6.08vw,11.55vh),10rem)}
-.nx .lang-en .app-copy .display{font-size:clamp(3rem,min(5.85vw,10.8vh),10rem)}
+.nx.lang-en .app-copy .display{font-size:clamp(3rem,min(5.85vw,10.8vh),10rem)}
 .nx .body-copy{font-weight:480;line-height:1.55;letter-spacing:-.012em;font-size:clamp(1.05rem,1.39vw,1.65rem);max-width:26em;text-wrap:pretty;margin-top:1.35em}
 .nx .app-copy .body-copy{color:#fafafa;max-width:23em;text-shadow:0 1px 9px #000}
 .nx .drive-links,.nx .meet-acts{display:flex;flex-wrap:wrap;gap:12px clamp(18px,2vw,42px);align-items:center;margin-top:clamp(26px,3vw,49px);font-size:clamp(.975rem,1.15vw,1.27rem)}
@@ -140,7 +140,7 @@
 .nx .reel{position:relative;display:block;overflow:hidden;isolation:isolate;width:min(100%,65vh);aspect-ratio:4/5;justify-self:end;background:#18191a;border-radius:4px}
 .nx .reel img{width:100%;height:100%;object-fit:cover;opacity:.97;transition:transform 1s var(--ease), opacity .36s}
 .nx .watch-label{bottom:1.3rem;left:1.3rem;right:auto}
-.nx .meets-copy .eyebrow{color:#c3c4c7}
+.nx .meets-copy .kicker{color:#c3c4c7}
 .nx .meets-copy .body-copy{color:#c4c4c7}
 .nx .meets.visible .story-grid{animation:rise .85s var(--ease) both}
 .nx .meets.visible .reel{animation:wipe 1s var(--ease) both}
@@ -157,7 +157,7 @@
 .nx .sheet::backdrop{background:#050608a8;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);animation:fade .25s ease both}
 @keyframes open-sheet{from{opacity:0;transform:translateY(25px) scale(.98)}to{opacity:1;transform:none}}
 .nx .sheet .close{position:absolute;top:17px;right:17px;z-index:2;background:#1a1b1ed9}
-.nx .sheet .eyebrow{color:#d0d0d4;font-size:.8rem;margin-right:2.2rem;line-height:1.2}
+.nx .sheet .kicker{color:#d0d0d4;font-size:.8rem;margin-right:2.2rem;line-height:1.2}
 .nx .sheet h2{margin:18px 0 25px;font-weight:730;font-size:clamp(2rem,4vw,2.95rem);line-height:1.06;letter-spacing:-.047em;text-wrap:balance}
 .nx .sheet p{font-size:1.02rem;line-height:1.56;color:#dadadd;letter-spacing:-.012em;margin-bottom:1.4rem}
 .nx .sheet .cta{width:100%;min-height:54px;font-size:1.075rem}
@@ -176,9 +176,9 @@
 .nx .notice{display:block;min-height:24px;text-align:center;color:#ddd}
 .nx .testflight,.nx .guide{width:100%;border-top:1px solid #ffffff26;padding-top:21px;letter-spacing:-.015em}
 .nx .guide{margin-top:24px}
-.nx .cinema{width:auto;max-height:92dvh;overflow:hidden;background:#050505;border-radius:12px}
+.nx .sheet.cinema{width:min(92vw,51dvh);max-height:92dvh;overflow:hidden;background:#050505;border-radius:12px}
 .nx .cinema .sheet-content{padding:0}
-.nx .cinema video{width:min(92vw,51dvh);max-height:91dvh;height:auto;aspect-ratio:512/908;display:block;background:#050505}
+.nx .cinema video{width:100%;max-height:91dvh;height:auto;aspect-ratio:512/908;display:block;background:#050505}
 .nx .cinema .close{background:#111c;top:12px;right:12px}
 .nx .mobile-nav{display:grid;gap:3px;padding-block:12px 25px}
 .nx .mobile-nav>*{text-align:left;border-bottom:1px solid #ffffff26;padding:16px 0;font-weight:630;letter-spacing:-.03em;font-size:1.6rem}
@@ -225,14 +225,14 @@
   .nx .events-link{font-size:14px;gap:.35em}
   .nx .cta-main{min-height:46px;height:50px;font-size:16px;padding:.7em 1em}
   .nx .display,.nx .app-copy .display{font-size:6.42vw}
-  .nx .lang-en .app-copy .display{font-size:6.4vw}
+  .nx.lang-en .app-copy .display{font-size:6.4vw}
   .nx .body-copy{font-size:1rem}
   .nx footer.nx-foot{grid-template-columns:1fr auto;padding-top:1.75rem;gap:1rem}
   .nx .legal{grid-row:2;grid-column:span 2;display:flex;flex-wrap:wrap;justify-content:start;gap:0 24px}
 }
 @media(max-aspect-ratio:4/5){
-  .nx .center-lockup,.nx .lang-en .center-lockup{top:19%;transform:translateY(var(--copy-shift,0px));--title-height:min(28vw,12.85svh);padding-inline:3vw}
-  .nx .lang-en .center-lockup{--title-height:min(23.8vw,11.95svh)}
+  .nx .center-lockup,.nx.lang-en .center-lockup{top:19%;transform:translateY(var(--copy-shift,0px));--title-height:min(28vw,12.85svh);padding-inline:3vw}
+  .nx.lang-en .center-lockup{--title-height:min(24.1vw,11.95svh)}
   .nx .coast img{object-position:69% 50%;filter:brightness(.865) saturate(.92)}
   .nx .coast::after{background:transparent;box-shadow:inset 0 8vh 12vh -5vh #03060a82}
   .nx .headline-in h1{line-height:.93;white-space:normal;transform:scaleX(.885) skew(-2deg);text-shadow:0 2px 24px #12151b35}
@@ -251,7 +251,7 @@
   .nx .aerial-art:after{content:'';position:absolute;inset:0;box-shadow:inset 0 34px 32px -22px #0e1213;pointer-events:none}
   .nx .app-story{align-items:start;padding-top:calc(82px + env(safe-area-inset-top));padding-bottom:0}
   .nx .app-copy{width:100%;text-shadow:none}
-  .nx .app-copy .display,.nx .lang-en .app-copy .display{font-size:clamp(2rem,min(10vw,6.4svh),4.4rem);margin-block:.36em .29em;letter-spacing:-.01em;white-space:normal;text-wrap:balance}
+  .nx .app-copy .display,.nx.lang-en .app-copy .display{font-size:clamp(2rem,min(10vw,6.4svh),4.4rem);margin-block:.36em .29em;letter-spacing:-.01em;white-space:normal;text-wrap:balance}
   .nx .app-copy .display br{display:none}
   .nx .app-copy .display{word-spacing:.01em}
   .nx .app-copy .body-copy{max-width:36em;font-size:clamp(1rem,2svh,1.22rem);line-height:1.4;text-shadow:none;margin:0}
@@ -272,20 +272,20 @@
   .nx .aerial-art{width:100vw;transform:translateX(-50%)}
 }
 @media(max-aspect-ratio: 4/5) and (min-aspect-ratio: 3/5){
-  .nx .center-lockup,.nx .lang-en .center-lockup{top:16.5%}
+  .nx .center-lockup,.nx.lang-en .center-lockup{top:16.5%}
   .nx .coast img{object-position:center 52%}
 }
 @media(max-height:750px) and (max-width:680px){
   .nx .app-copy .drive-links{margin-top:.55rem}
   .nx .app-story{padding-top:calc(74px + env(safe-area-inset-top))}
-  .nx .app-copy .display,.nx .lang-en .app-copy .display{font-size:min(9vw,5.5svh)}
+  .nx .app-copy .display,.nx.lang-en .app-copy .display{font-size:min(9vw,5.5svh)}
   .nx .app-copy .body-copy{line-height:1.32}
   .nx .hero-acts{gap:.5rem 0}
 }
 @media(max-width:600px){
   .nx .sheet{margin:auto 0 0;width:100%;border-radius:20px 20px 0 0;max-height:95dvh}
   .nx .sheet-content{padding:36px 24px max(27px,calc(env(safe-area-inset-bottom) + 18px))}
-  .nx .sheet.cinema{width:auto;margin:auto;border-radius:9px}
+  .nx .sheet.cinema{margin:auto;border-radius:9px}
   .nx .sheet.menu .sheet-content{padding-top:42px}
   .nx .sheet .close{top:12px;right:13px}
   .nx .device{margin-bottom:1.12rem}
@@ -318,7 +318,7 @@
   .nx .place,.nx .events-link{font-size:.86rem}
   .nx .app-story{padding-top:60px;padding-bottom:8px;align-items:center}
   .nx .app-copy{width:47%;text-shadow:0 1px 5px #000}
-  .nx .app-copy .display,.nx .lang-en .app-copy .display{font-size:clamp(28px,6.9vh,48px);white-space:normal}
+  .nx .app-copy .display,.nx.lang-en .app-copy .display{font-size:clamp(28px,6.9vh,48px);white-space:normal}
   .nx .app-copy .display br{display:none}
   .nx .app-copy .body-copy{font-size:.935rem;margin-top:.7rem;line-height:1.31}
   .nx .drive-links{margin-top:.55rem}.nx .drive-links .cta{display:none}
@@ -455,7 +455,7 @@ html:has(.journey){scroll-padding-top:0}
   .nx .nx-venue .meet-acts .cta{padding:14px}
   .nx .nx-beta-box{padding:22px 18px}
 }
-@media(max-width:368px){.nx .nx-road .drive-links .link{display:none}.nx .nx-beta-box .copy-address{font-size:.8rem}}
+@media(max-width:368px){.nx .nx-road .drive-links{gap:7px;flex-wrap:wrap}.nx .nx-road .drive-links .link{font-size:.84rem}.nx .nx-beta-box .copy-address{font-size:.8rem}}
 @media(max-height:575px) and (orientation:landscape) and (min-width:681px){
   .nx .nx-road{min-height:430px;height:110svh}
   .nx .nx-road .app-copy .display{font-size:2rem}
@@ -470,5 +470,5 @@ body:has(.nx-pref[open]){overflow:hidden}
 .nx-doc aside nav{max-height:calc(100svh - 140px);overflow-y:auto;padding-bottom:24px}
 .nx-doc article a{text-underline-offset:.18em;overflow-wrap:anywhere}
 .nx-doc .legal-copy{line-height:1.75}
-.nx-calendar .nx-foot{padding-bottom:max(100px,env(safe-area-inset-bottom))}
+.nx-calendar .nx-foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){.nx *,.nx :after,.nx :before{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}

@@ -25,6 +25,13 @@ const EVENT_TYPES = [
   ["other", "Other"],
 ] as const;
 
+const greekLabels: Record<string,string> = {
+  crew:"Λέσχη ή κοινότητα",business:"Επιχείρηση ή συνεργάτης",
+  car_meet:"Συνάντηση αυτοκινήτων",group_drive:"Ομαδική βόλτα",
+  moto_meet:"Συνάντηση μοτοσικλετών",show:"Έκθεση αυτοκινήτων ή μηχανών",
+  festival:"Φεστιβάλ",track_day:"Ημέρα πίστας",rally:"Ράλι",dexterity:"Δεξιοτεχνία",other:"Άλλο",
+};
+
 const PUBLISHER_TYPES = [
   ["crew", "Crew / Community"],
   ["business", "Business / Partner"],
@@ -69,7 +76,7 @@ const copy = {
   },
   el: {
     back: "← NOXA Meets",
-    eyebrow: "ΠΡΟΣΘΗΚΗ EVENT · ΕΛΛΑΔΑ",
+    eyebrow: "NOXA MEETS · ΕΛΛΑΔΑ",
     title: "Νέα συνάντηση.",
     intro: "Στείλε μας τα στοιχεία και την επίσημη ανακοίνωση της συνάντησής σου στην Ελλάδα.",
     noticeTitle: "Για λέσχες και επιχειρήσεις",
@@ -88,16 +95,16 @@ const copy = {
     sourceHelp: "Βάλε σύνδεσμο προς τη σελίδα της συγκεκριμένης εκδήλωσης.",
     details: "Λεπτομέρειες",
     optional: "προαιρετικό",
-    detailsPlaceholder: "Πρόγραμμα, κανόνες εισόδου, ώρα συνάντησης, parking, vehicle theme, spectator info…",
+    detailsPlaceholder: "Πρόγραμμα, κανόνες εισόδου, ώρα συνάντησης, χώρος στάθμευσης, πληροφορίες για θεατές…",
     review: "Πριν στείλεις τη φόρμα, έλεγξε ότι η ώρα και η τοποθεσία συμφωνούν με την ανακοίνωση.",
     submit: "Αποστολή για έλεγχο",
     submitting: "Αποστολή…",
-    successEyebrow: "ΤΟ EVENT ΕΛΗΦΘΗ",
+    successEyebrow: "NOXA MEETS",
     successTitle: "Λάβαμε την υποβολή σου.",
     success: "Η ομάδα μας θα ελέγξει την πηγή και τις λεπτομέρειες πριν από τη δημοσίευση.",
     duplicate: "Η εκδήλωση έχει ήδη δημοσιευτεί ή βρίσκεται σε έλεγχο.",
     backMeets: "Πίσω στα NOXA Meets",
-    another: "Πρόσθεσε άλλο event",
+    another: "Πρόσθεσε άλλη συνάντηση",
     invalidDate: "Διάλεξε έγκυρη ημερομηνία και ώρα.",
     generic: "Η υποβολή δεν ολοκληρώθηκε. Δοκίμασε ξανά.",
   },
@@ -193,13 +200,13 @@ export function RadarSubmitForm({ locale = "en" }: { locale?: Locale }) {
 
           <label className={styles.field}>
             <span>{t.publisherType}</span>
-            <select defaultValue="crew" name="publisherType">{PUBLISHER_TYPES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+            <select defaultValue="crew" name="publisherType">{PUBLISHER_TYPES.map(([value, label]) => <option key={value} value={value}>{locale==="el" ? greekLabels[value] ?? label : label}</option>)}</select>
           </label>
-          <label className={styles.field}><span>{t.eventName}</span><input maxLength={160} name="title" placeholder="Thessaloniki Night Meet" required /></label>
+          <label className={styles.field}><span>{t.eventName}</span><input maxLength={160} name="title" placeholder={locale==="el"?"Βραδινή συνάντηση στη Θεσσαλονίκη":"Thessaloniki Night Meet"} required /></label>
           <div className={styles.twoColumns}>
             <label className={styles.field}>
               <span>{t.type}</span>
-              <select defaultValue="car_meet" name="eventType">{EVENT_TYPES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+              <select defaultValue="car_meet" name="eventType">{EVENT_TYPES.map(([value, label]) => <option key={value} value={value}>{locale==="el" ? greekLabels[value] ?? label : label}</option>)}</select>
             </label>
             <label className={styles.field}><span>{t.date}</span><input name="startsAt" required type="datetime-local" /></label>
           </div>

@@ -78,7 +78,7 @@ export function MobileMeetFilters({
 
   const t = locale === "el" ? {
     filters: "Φίλτρα",
-    title: "Φίλτρα events",
+    title: "Φίλτρα συναντήσεων",
     close: "Κλείσιμο",
     done: "Έτοιμο",
     country: "Χώρα",
@@ -87,11 +87,11 @@ export function MobileMeetFilters({
     allCities: "Όλες οι πόλεις",
     noCities: "Δεν υπάρχουν πόλεις",
     all: "Όλα",
-    car: "Cars",
-    moto: "Moto",
-    motorsport: "Motorsport",
+    car: "Αυτοκίνητα",
+    moto: "Μηχανές",
+    motorsport: "Αγώνες",
     reset: "Καθαρισμός",
-    events: "events",
+    events: "συναντήσεις",
   } : {
     filters: "Filters",
     title: "Event filters",
