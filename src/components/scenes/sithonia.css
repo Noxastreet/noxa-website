@@ -97,8 +97,8 @@
 .nx.lang-en .center-lockup{--title-height:min(13.45vw,24vh)}
 .nx .headline-in h1,.nx .display{font-weight:835;font-style:italic;line-height:1;letter-spacing:-.002em;font-variation-settings:'opsz' 32;color:#fff}
 .nx .headline-in h1{font-size:var(--title-height);transform:scaleX(.867) skew(-2deg);word-spacing:.018em;white-space:nowrap;padding-right:.015em;text-shadow:0 2px 25px #0b112015}
-.nx .headline-in h1 span{display:inline-block;white-space:pre;animation:open-type 1.12s var(--ease) both}
-.nx .headline-in h1 span+span{animation-delay:.105s}
+.nx .headline-in h1 span{display:inline-block;white-space:pre}
+
 .nx .headline-in p{font-size:min(2.46vw,4.35vh);font-variation-settings:'opsz' 22;line-height:1.2;font-weight:660;letter-spacing:.002em;margin:calc(var(--title-height)*.093) auto 0;color:#fff;animation:rise .85s .29s var(--ease) both;text-shadow:0 1px 11px #0006}
 .nx .hero-acts{
  position:absolute;inset:auto var(--margin) max(3.35%,calc(env(safe-area-inset-bottom) + 1.1rem));
@@ -112,11 +112,7 @@
 .nx .cta-main{height:clamp(57px,4.45vw,97px);min-width:25.35vw;font-size:clamp(19px,1.81vw,2.625rem);font-weight:690;padding:.45em 1.54em;gap:.62em;border-radius:clamp(11px,1vw,22px)}
 @keyframes header-in{from{opacity:0;transform:translateY(-13px)}to{opacity:1;transform:none}}
 @keyframes dawn{from{transform:scale(1.075)}to{transform:scale(1)}}
-@keyframes open-type{
-  0%{opacity:0;transform:translateY(.37em);clip-path:inset(-13% -17% 107% -17%)}
-  24%{opacity:1}
-  100%{opacity:1;transform:none;clip-path:inset(-13% -17% -20% -17%)}
-}
+
 @keyframes rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
 @keyframes actions{from{transform:translateY(24px)}to{transform:translateY(0)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
