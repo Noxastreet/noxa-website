@@ -1,8 +1,12 @@
 /* eslint-disable @next/next/no-img-element -- Art-directed static WebP sources use native picture. */
+import { getImageProps } from 'next/image';
 import type { RefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { NavigationArrow } from '@phosphor-icons/react/dist/csr/NavigationArrow';
 const road='/scenes/sithonia.webp', portrait='/scenes/sithonia-portrait.webp', overhead='/scenes/sithonia-aerial.webp';
+const portraitSet = getImageProps({
+  src: portrait, alt: '', fill: true, sizes: '100vw', quality: 75,
+}).props.srcSet;
 // Centerline in the aerial artwork's own pixel space. These are illustration
 // coordinates only. Nothing here requests or simulates a visitor's GPS.
 const controls = [
@@ -153,7 +157,7 @@ export function Cinematography({playing, you}:{playing:boolean;you:string}){
   return <div aria-hidden="true" className="backdrop">
     <div className="coast">
       <picture>
-        <source media="(max-aspect-ratio: 4/5)" srcSet={portrait} />
+        <source media="(max-aspect-ratio: 4/5)" srcSet={portraitSet ?? portrait} sizes="100vw" />
         <img src={road} alt="" draggable="false" fetchPriority="high"/>
       </picture>
     </div>
