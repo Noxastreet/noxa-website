@@ -468,3 +468,12 @@ body:has(.nx-pref[open]){overflow:hidden}
 .nx-doc .legal-copy{line-height:1.75}
 .nx-calendar .nx-foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){.nx *,.nx :after,.nx :before{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+
+/* Avoid fetching both variable faces over a mobile connection for the landing page. */
+@media (max-width: 800px) {
+  .nx.page, .nx.page .nx {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-synthesis: weight style;
+  }
+  .nx.page .headline-in h1 { font-weight: 900; }
+}
