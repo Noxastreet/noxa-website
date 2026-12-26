@@ -141,10 +141,22 @@ export function Beta({t}:{t:Labels}){
 }
 
 function Events({t,urls,open}:{t:Labels;urls:Links;open:Open}){
-  return <section id="meets" className="meets" aria-labelledby="meets-title">
+  const [near, setNear] = useState(false);
+  const target = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNear(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '400px' });
+    if (target.current) observer.observe(target.current);
+    return () => observer.disconnect();
+  }, []);
+  return <section ref={target} id="meets" className="meets" aria-labelledby="meets-title">
     <div className="story-grid">
       <button className="reel" onClick={()=>open('cinema')} aria-label={t.playFilm}>
-        <Image unoptimized src={poster} loading="lazy" decoding="async" alt={t.movieAlt} width="512" height="908"/>
+        {near && <Image src={poster} sizes="(max-width: 680px) 92vw, 512px" loading="lazy" decoding="async" alt={t.movieAlt} width="512" height="908"/>}
         <span className="watch-label"><Play weight="fill"/>{t.playFilm}</span>
       </button>
       <div className="meets-copy">
