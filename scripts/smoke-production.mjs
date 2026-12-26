@@ -57,7 +57,7 @@ for (const expected of [
   "Greece, Cyprus and Germany",
   "Up for",
   "a drive?",
-  "/scenes/sithonia-portrait.webp",
+  "/_next/image?url=" + encodeURIComponent("/scenes/sithonia-portrait.webp"),
   "Discover the app",
 ]) {
   if (!homeHtml.includes(expected)) throw new Error(`Home missing: ${expected}`);
