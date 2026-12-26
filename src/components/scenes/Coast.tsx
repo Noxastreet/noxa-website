@@ -14,12 +14,10 @@ import { List } from '@phosphor-icons/react/dist/csr/List';
 import { X } from '@phosphor-icons/react/dist/csr/X';
 import { Play } from '@phosphor-icons/react/dist/csr/Play';
 import { Pause } from '@phosphor-icons/react/dist/csr/Pause';
-import { CopySimple } from '@phosphor-icons/react/dist/csr/CopySimple';
-import { Check } from '@phosphor-icons/react/dist/csr/Check';
 import { AppleLogo } from '@phosphor-icons/react/dist/csr/AppleLogo';
 import { AndroidLogo } from '@phosphor-icons/react/dist/csr/AndroidLogo';
 import { Cinematography, useCamera } from './Drive';
-import { copy, siteLinks, support, testflight, playLinks } from './content';
+import { copy, siteLinks, appStore, playLinks } from './content';
 
 const reel='/media/noxa-hero-720p.mp4', poster='/scenes/meet.webp';
 type Labels=typeof copy.en;
@@ -102,17 +100,6 @@ export function Beta({t}:{t:Labels}){
   const [choice,setAndroid]=useState<boolean|null>(null);
   const detected=useSyncExternalStore(()=>()=>{},()=>/Android/i.test(navigator.userAgent),()=>false);
   const android=choice??detected;
-  const [notice,setNotice]=useState('');
-  useEffect(()=>{
-    if(!notice) return;
-    const timer=setTimeout(()=>setNotice(''),3200);
-    return ()=>clearTimeout(timer);
-  },[notice]);
-  async function copyAddress(){
-    try {await navigator.clipboard.writeText(support);setNotice(t.copied)}
-    catch {setNotice(t.manual)}
-  }
-  const email='mailto:'+support+'?subject='+encodeURIComponent('NOXA — iPhone beta')+'&body='+encodeURIComponent(t.mailBody);
   return <>
     <div className="kicker">{t.access}</div>
     <h2>{t.betaTitle}</h2>
@@ -127,14 +114,8 @@ export function Beta({t}:{t:Labels}){
           <li key={href}><Out href={href}><span>{t.androidSteps[i]}</span>{arrow}</Out></li>
         )}</ol>
       </> : <>
-        <p>{t.iosHint}</p>
-        <a className="cta" href={email}>{t.request}{arrow}</a>
-        <div className="copy-address">
-          <span>{support}</span>
-          <button onClick={copyAddress} title={t.copyMail} aria-label={t.copyMail}>{notice===t.copied?<Check />:<CopySimple />}</button>
-        </div>
-        <small aria-live="polite" className="notice">{notice}</small>
-        <Out className="link testflight" href={testflight}>{t.installApple}{arrow}</Out>
+        <p>{t.iosPublicHint}</p>
+        <Out className="cta" href={appStore}>{t.downloadAppStore}{arrow}</Out>
       </>}
     </div>
   </>
