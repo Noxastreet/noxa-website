@@ -57,7 +57,7 @@ export function AppMarketingPage({locale}:{locale:Locale}){
       <section id="beta" className="nx-beta">
         <div className="nx-words"><p className="kicker">NOXA · iOS &amp; Android</p>
         <h2>{el?"Έλα στην παρέα.":"Join the crew."}</h2>
-        <p>{el?"Διάλεξε το κινητό σου για να ξεκινήσεις. Το NOXA είναι σε δοκιμαστική έκδοση και ορισμένες λειτουργίες μπορεί να αλλάξουν.":"Choose your phone to get started. NOXA is in beta, so some features may change."}</p></div>
+        <p>{el?"Διάλεξε το κινητό σου για να ξεκινήσεις. Το NOXA είναι διαθέσιμο για iPhone. Το Android παραμένει σε κλειστή δοκιμή.":"Choose your phone to get started. NOXA is available for iPhone. Android remains in closed beta."}</p></div>
         <div className="nx-beta-box"><Beta t={t}/></div>
       </section>
     </main>
