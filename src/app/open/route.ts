@@ -4,6 +4,12 @@ const page = `<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#08080c"><title>Open NOXA · Car &amp; Moto</title>
+<meta name="description" content="Open a Drive Together invitation or vehicle profile in the NOXA app.">
+<meta property="og:type" content="website"><meta property="og:title" content="NOXA · Car &amp; Moto">
+<meta property="og:description" content="Drive Together · Vehicle profiles">
+<meta property="og:image" content="https://noxastreetapp.com/brand/noxa-og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;
 font:16px/1.5 system-ui,sans-serif;color:#f8f8fb;background:radial-gradient(ellipse at 85% 0%,#360b16,transparent 58%),#08080c}
