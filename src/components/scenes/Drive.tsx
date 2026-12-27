@@ -1,8 +1,12 @@
 /* eslint-disable @next/next/no-img-element -- Art-directed static WebP sources use native picture. */
+import { getImageProps } from 'next/image';
 import type { RefObject } from 'react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NavigationArrow } from '@phosphor-icons/react/dist/csr/NavigationArrow';
 const road='/scenes/sithonia.webp', portrait='/scenes/sithonia-portrait.webp', overhead='/scenes/sithonia-aerial.webp';
+const portraitSet = getImageProps({
+  src: portrait, alt: '', fill: true, sizes: '100vw', quality: 75,
+}).props.srcSet;
 // Centerline in the aerial artwork's own pixel space. These are illustration
 // coordinates only. Nothing here requests or simulates a visitor's GPS.
 const controls = [
@@ -139,13 +143,24 @@ export function Overhead({playing,you}:{playing:boolean;you:string}){
 }
 
 export function Cinematography({playing, you}:{playing:boolean;you:string}){
+  const [prepare, setPrepare] = useState(false);
+  useEffect(() => {
+    function reveal() { setPrepare(true); }
+    const timer = window.setTimeout(reveal, 3500);
+    if (window.scrollY > 0) requestAnimationFrame(reveal);
+    window.addEventListener('scroll', reveal, { once: true, passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', reveal);
+    };
+  }, []);
   return <div aria-hidden="true" className="backdrop">
     <div className="coast">
       <picture>
-        <source media="(max-aspect-ratio: 4/5)" srcSet={portrait} />
+        <source media="(max-aspect-ratio: 4/5)" srcSet={portraitSet ?? portrait} sizes="100vw" />
         <img src={road} alt="" draggable="false" fetchPriority="high"/>
       </picture>
     </div>
-    <div className="aerial"><Route playing={playing} you={you}/></div>
+    <div className="aerial">{prepare && <Route playing={playing} you={you}/>}</div>
   </div>
 }

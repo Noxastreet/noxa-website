@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "NOXA — The road becomes social",
+    name: "NOXA — Car & Moto",
     short_name: "NOXA",
     description:
-      "Discover drivers, car meets, crews, routes and automotive events around you with NOXA.",
+      "Find car and motorcycle meets, see your crew on the map and download NOXA for iPhone.",
     start_url: "/",
     display: "standalone",
     background_color: "#050505",

@@ -14,3 +14,9 @@
   background: linear-gradient(90deg, #8e0c23 0%, #e32c49 60%, #ff5972 100%);
   box-shadow: 0 0 18px rgba(227, 44, 73, .42);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    display: none;
+  }
+}

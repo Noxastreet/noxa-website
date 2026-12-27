@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 
 import { LandingPage } from "@/components/LandingPage";
 
+const TITLE = "NOXA — Συναντήσεις αυτοκινήτων και μοτοσικλετών στην Ελλάδα";
 const DESCRIPTION =
-  "Ανακάλυψε car και moto events στην Ελλάδα και γνώρισε το NOXA app για map, crews, live drives, profiles και garage.";
+  "Βρες συναντήσεις αυτοκινήτων και μοτοσικλετών στην Ελλάδα. Κατέβασε δωρεάν το NOXA από το App Store και δες την παρέα σου στον χάρτη.";
 
 export const metadata: Metadata = {
-  title: "NOXA — Automotive Platform για την Ελλάδα",
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: {
     canonical: "/el",
@@ -15,11 +16,18 @@ export const metadata: Metadata = {
       el: "/el",
     },
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/brand/noxa-og-preview.jpg"],
+  },
   openGraph: {
     url: "https://noxastreetapp.com/el",
     locale: "el_GR",
-    title: "NOXA — Automotive Platform για την Ελλάδα",
+    title: TITLE,
     description: DESCRIPTION,
+    images: ["/brand/noxa-og-preview.jpg"],
   },
 };
 

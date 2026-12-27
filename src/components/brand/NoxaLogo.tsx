@@ -11,10 +11,10 @@ export function NoxaLogo({ className }: NoxaLogoProps) {
       aria-hidden="true"
       className={className}
       draggable={false}
-      height={300}
+      height={46}
       src="/brand/noxa-maps-logo.png"
-      unoptimized
-      width={1170}
+      overrideSrc="/brand/noxa-maps-logo.png"
+      width={180}
     />
   );
 }

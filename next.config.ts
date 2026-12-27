@@ -30,7 +30,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  experimental: { inlineCss: true },
   images: {
+    formats: ["image/avif", "image/webp"],
     qualities: [75, 76, 78, 82],
     remotePatterns: [
       {

@@ -17,6 +17,8 @@ const checks = [
   ["terms", "/terms", "text/html"],
   ["support", "/support", "text/html"],
   ["delete-account", "/delete-account", "text/html"],
+  ["open", "/open", "text/html"],
+  ["store-qr", "/brand/noxa-app-store.svg", "image/svg+xml"],
   ["health", "/api/health", "application/json"],
   ["robots", "/robots.txt", "text/plain"],
   ["sitemap", "/sitemap.xml", "application/xml"],
@@ -35,6 +37,28 @@ for (const [name, pathname, expectedType] of checks) {
   if (pathname === "/el" || pathname.startsWith("/el/")) {
     const language = response.headers.get("content-language");
     if (language !== "el") throw new Error(`${name} Content-Language: ${language}; expected el`);
+  }
+  if (expectedType === "text/html") {
+    const html = await response.text();
+    const store = 'href="https://apps.apple.com/gr/app/id6811355257"';
+    if (!html.includes(store) || /testflight|iphone beta/i.test(html)) {
+      throw new Error(`${name} must link directly to the public NOXA listing`);
+    }
+    if (name !== "open" && !html.includes('name="apple-itunes-app" content="app-id=6811355257"')) {
+      throw new Error(`${name} missing the NOXA Smart App Banner`);
+    }
+    if (["home", "greek-home", "app", "greek-app"].includes(name)) {
+      const firstSection = html.split("<main>")[1]?.split("</section>")[0];
+      if (!firstSection?.includes(store)) throw new Error(`${name} needs a direct hero link`);
+      for (const link of [
+        "/brand/noxa-app-store.svg",
+        "https://groups.google.com/g/noxa-android-beta/about",
+        "https://play.google.com/apps/testing/com.karaketidis.noxa",
+        "https://play.google.com/store/apps/details?id=com.karaketidis.noxa",
+      ]) {
+        if (!html.includes(link)) throw new Error(`${name} missing download link ${link}`);
+      }
+    }
   }
   console.log(`✓ ${name}: ${response.status}`);
 }
@@ -57,7 +81,7 @@ for (const expected of [
   "Greece, Cyprus and Germany",
   "Up for",
   "a drive?",
-  "/scenes/sithonia-portrait.webp",
+  "/_next/image?url=" + encodeURIComponent("/scenes/sithonia-portrait.webp"),
   "Discover the app",
 ]) {
   if (!homeHtml.includes(expected)) throw new Error(`Home missing: ${expected}`);

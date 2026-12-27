@@ -77,6 +77,7 @@ function fromEntry(raw: unknown, now: number) {
       (end !== null && (!Number.isFinite(end) || end <= start || end-start>31*day))) return null;
   const starts_at = new Date(start).toISOString(), ends_at = end === null ? null : new Date(end).toISOString();
   if (!isEventCurrentlyVisible(starts_at, ends_at, now)) return null;
+  let location_proof: string | null = null;
   let latitude: number | null = null, longitude: number | null = null;
   if (e.point !== undefined) {
     if (!Array.isArray(e.point) || e.point.length !== 3) return null;
@@ -84,7 +85,7 @@ function fromEntry(raw: unknown, now: number) {
     const [s,n,w,east] = bounds[country];
     if (typeof lat !== "number" || typeof lon !== "number" || !(lat >= s && lat <= n && lon >= w && lon <= east) ||
         ![host, "mapcarta.com","openstreetmap.org"].includes(sourceHost(proof) ?? "")) return null;
-    latitude=lat; longitude=lon;
+    latitude=lat; longitude=lon; location_proof=proof;
   }
   return {
     id:"radar-"+e.key, public_slug:"radar-"+e.key, country_code:country,
@@ -93,7 +94,7 @@ function fromEntry(raw: unknown, now: number) {
     summary:e.summary, summary_el:e.summaryEl, organizer_name:e.organizer, organizer_url:null,
     source_name:host, source_url:source, organizer_profile_id:null, featured:false, partner_badge:null,
     cover_image_url:null, cover_image_source_url:null, cover_image_alt:null, cover_image_alt_el:null,
-    latitude, longitude, location_precision:latitude===null?"venue":"exact", updated_at:new Date(verified).toISOString(),
+    latitude, longitude, location_proof, location_precision:latitude===null?"venue":"exact", updated_at:new Date(verified).toISOString(),
   };
 }
 

@@ -3,9 +3,10 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-const [directory, directoryPage, map, eventPage, personalization, mobileDock, mobileFilters, discoveryCss] = await Promise.all([
+const [directory, page, publishedRows, map, eventPage, personalization, mobileDock, mobileFilters, discoveryCss] = await Promise.all([
   read("src/components/meets/MeetsDirectory.tsx"),
   read("src/components/meets/MeetsDirectoryPage.tsx"),
+  read("src/lib/meets/publishedRows.ts"),
   read("src/components/map/AutomotiveMap.tsx"),
   read("src/components/meets/EventDetailPage.tsx"),
   read("src/lib/meets/discoveryPersonalization.ts"),
@@ -13,6 +14,10 @@ const [directory, directoryPage, map, eventPage, personalization, mobileDock, mo
   read("src/components/meets/MobileMeetFilters.tsx"),
   read("src/components/meets/MeetsDiscovery.module.css"),
 ]);
+
+const directoryPage = page + "\n" + publishedRows;
+assert.ok(page.includes("loadEventRows()") && page.includes("@/lib/meets/publishedRows"));
+assert.ok(publishedRows.includes("latitude,longitude,location_precision"));
 
 for (const expected of [
   'personalMode === "nearby"',
@@ -31,7 +36,7 @@ for (const expected of [
 }
 
 for (const expected of [
-  "latitude,longitude,location_precision",
+  "loadEventRows()",
   "locationPrecision",
   "organizerProfileId: null",
   "organizerSlug: null",

@@ -1,0 +1,13 @@
+# Reviewed public event slugs only. Each fingerprint is tied to one historical commit and line.
+fcc8c86fd6b4668b45707dd3403d78b259d5a8f3:data/verified-events.json:generic-api-key:321
+fcc8c86fd6b4668b45707dd3403d78b259d5a8f3:data/verified-events.json:generic-api-key:357
+fcc8c86fd6b4668b45707dd3403d78b259d5a8f3:data/verified-events.json:generic-api-key:429
+fcc8c86fd6b4668b45707dd3403d78b259d5a8f3:data/verified-events.json:generic-api-key:465
+fcc8c86fd6b4668b45707dd3403d78b259d5a8f3:data/verified-events.json:generic-api-key:483
+fcc8c86fd6b4668b45707dd3403d78b259d5a8f3:data/verified-events.json:generic-api-key:501
+fe4a8bea1ac00230598edffb49ad95955335ece0:data/verified-events.json:generic-api-key:23
+fcc8c86fd6b4668b45707dd3403d78b259d5a8f3:data/verified-events.json:generic-api-key:555
+fcc8c86fd6b4668b45707dd3403d78b259d5a8f3:data/verified-events.json:generic-api-key:573
+036fc44b3c86578647a5d707ab86ff52a04cd5dc:data/verified-events.json:generic-api-key:609
+036fc44b3c86578647a5d707ab86ff52a04cd5dc:data/verified-events.json:generic-api-key:663
+036fc44b3c86578647a5d707ab86ff52a04cd5dc:data/verified-events.json:generic-api-key:681

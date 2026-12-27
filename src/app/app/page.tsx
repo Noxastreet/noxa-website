@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 
 import { AppMarketingPage } from "@/components/marketing/AppMarketingPage";
 
+const TITLE = "NOXA for iPhone — Download on the App Store";
 const DESCRIPTION =
-  "Meet the NOXA mobile app for automotive maps, crews, live drives, profiles, garages and events across Greece.";
+  "Download NOXA for free on the App Store. Find car and motorcycle meets, see your crew on the map and build your garage. Android users can join the closed beta.";
 
 export const metadata: Metadata = {
-  title: "App — The Full NOXA Experience",
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: {
     canonical: "https://noxastreetapp.com/app",
@@ -15,11 +16,17 @@ export const metadata: Metadata = {
       el: "https://noxastreetapp.com/el/app",
     },
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/brand/noxa-og-preview.jpg"],
+  },
   openGraph: {
     type: "website",
     url: "https://noxastreetapp.com/app",
     siteName: "NOXA",
-    title: "NOXA App — Built for the Road",
+    title: TITLE,
     description: DESCRIPTION,
     images: ["/brand/noxa-og-preview.jpg"],
   },
