@@ -4,7 +4,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { APP_STORE_ID } from "@/lib/appDistribution";
-import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { SitePreferencesGate } from "@/components/preferences/SitePreferencesGate";
 
@@ -88,7 +87,8 @@ export default async function RootLayout({
   return (
     <html lang={locale} data-scroll-behavior="smooth">
       <body>
-        <MotionProvider><ScrollProgress />{children}</MotionProvider>
+        <ScrollProgress />
+        {children}
         <SitePreferencesGate />
         <Analytics />
         <SpeedInsights />

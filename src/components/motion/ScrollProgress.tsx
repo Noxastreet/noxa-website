@@ -1,21 +1,9 @@
-"use client";
-
-import { useScroll, useSpring } from "motion/react";
-import * as m from "motion/react-m";
-
 import styles from "./ScrollProgress.module.css";
 
 export function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 28,
-    mass: 0.24,
-  });
-
   return (
     <div className={styles.track} aria-hidden="true">
-      <m.div className={styles.bar} style={{ scaleX }} />
+      <div className={styles.bar} />
     </div>
   );
 }

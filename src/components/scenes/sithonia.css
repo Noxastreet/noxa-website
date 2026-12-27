@@ -328,6 +328,7 @@ html:has(.journey){scroll-padding-top:0}
 .nx .mobile-nav>*{display:block}
 .nx .steps ol{list-style-type:decimal-leading-zero}
 .nx .hero-acts,.nx .app-story{scroll-snap-align:start}
+.nx .calendar-pending{height:clamp(360px,55svh,670px);background:#101113}
 .nx .nx-week>section{background:#101113;border-top:1px solid #fff1}
 .nx .nx-week h2{font-style:italic;line-height:1.05;letter-spacing:-.02em}
 .nx .nx-week [id=weekend-heading]{margin-block:.22em}
@@ -470,6 +471,7 @@ body:has(.nx-pref[open]){overflow:hidden}
 .nx .menu-android{width:100%;margin-top:10px}
 .nx .android-label{gap:.65em;color:#d4d5da}
 .nx .nx-download,.nx .nx-download>div{scroll-margin-top:calc(80px + env(safe-area-inset-top))}
+.nx.page .nx-download{content-visibility:auto;contain-intrinsic-size:auto 720px}
 .nx .nx-download{
   display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw;
   padding:clamp(54px,7vw,135px) max(var(--margin),7.2vw);

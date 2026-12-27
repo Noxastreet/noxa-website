@@ -1,4 +1,5 @@
 .track {
+  display: none;
   position: fixed;
   inset: 0 0 auto;
   z-index: 120;
@@ -15,8 +16,17 @@
   box-shadow: 0 0 18px rgba(227, 44, 73, .42);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    display: none;
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .track { display: block; }
+    .bar {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
   }
 }
