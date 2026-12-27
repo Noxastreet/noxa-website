@@ -5,21 +5,18 @@ import { NoxaLogo } from '@/components/brand/NoxaLogo';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from '@phosphor-icons/react/dist/csr/ArrowUpRight';
 import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
 import { ArrowUp } from '@phosphor-icons/react/dist/csr/ArrowUp';
-import { WaveSine } from '@phosphor-icons/react/dist/csr/WaveSine';
 import { List } from '@phosphor-icons/react/dist/csr/List';
 import { X } from '@phosphor-icons/react/dist/csr/X';
 import { Play } from '@phosphor-icons/react/dist/csr/Play';
 import { Pause } from '@phosphor-icons/react/dist/csr/Pause';
-import { CopySimple } from '@phosphor-icons/react/dist/csr/CopySimple';
-import { Check } from '@phosphor-icons/react/dist/csr/Check';
-import { AppleLogo } from '@phosphor-icons/react/dist/csr/AppleLogo';
 import { AndroidLogo } from '@phosphor-icons/react/dist/csr/AndroidLogo';
 import { Cinematography, useCamera } from './Drive';
-import { copy, siteLinks, support, testflight, playLinks } from './content';
+import { copy, siteLinks } from './content';
+import { AndroidSteps, Downloads, StoreLink } from './Download';
 
 const reel='/media/noxa-hero-720p.mp4', poster='/scenes/meet.webp';
 type Labels=typeof copy.en;
@@ -61,16 +58,20 @@ export function Chrome({locale,path='',legal=false}:{locale:Locale;path?:string;
     <header className="nx-head" ref={head}>
       <Brand locale={locale}/>
       <nav className="desktop-nav" aria-label={t.nav}>{links}</nav>
-      {legal?<Link href="/" className="doc-home">Back to NOXA {right}</Link>:<div className="language" role="group" aria-label={t.lang}>
-        <a aria-current={locale==='en'?'page':undefined} aria-label="EN — English" lang="en" href={path||'/'} onClick={preserveFilters}>EN</a>
-        <span aria-hidden="true">/</span>
-        <a aria-current={locale==='el'?'page':undefined} aria-label="EL — Greek" lang="el" href={'/el'+path} onClick={preserveFilters}>EL</a>
-      </div>}
+      <div className="head-tools">
+        <StoreLink locale={locale} className="head-store" compact/>
+        {legal?<Link href="/" className="doc-home">Back to NOXA {right}</Link>:<div className="language" role="group" aria-label={t.lang}>
+          <a aria-current={locale==='en'?'page':undefined} aria-label="EN — English" lang="en" href={path||'/'} onClick={preserveFilters}>EN</a>
+          <span aria-hidden="true">/</span>
+          <a aria-current={locale==='el'?'page':undefined} aria-label="EL — Greek" lang="el" href={'/el'+path} onClick={preserveFilters}>EL</a>
+        </div>}
+      </div>
       <button className="menu-toggle" onClick={()=>open('menu')} aria-label={t.menu} aria-haspopup="dialog" aria-expanded={dialog==='menu'}><List size={29}/></button>
     </header>
     {dialog==='menu' && <Sheet type="menu" title={t.menu} close={close} t={t}>
       <nav className="mobile-nav" aria-label={t.nav}>{links}<a href={urls.submit}>{t.add}</a></nav>
-      <button className="cta" onClick={()=>open('beta')}>{t.join}{arrow}</button>
+      <StoreLink locale={locale}/>
+      <button className="link menu-android" onClick={()=>open('beta')} aria-haspopup="dialog"><AndroidLogo weight="fill" aria-hidden="true"/>{t.android}</button>
     </Sheet>}
     {dialog==='beta' && <BetaSheet locale={locale} close={close}/>}
   </div>
@@ -96,48 +97,6 @@ function Sheet({type, title, close, t, children}:{type:string;title:string;close
       {children}
     </div>
   </dialog>
-}
-
-export function Beta({t}:{t:Labels}){
-  const [choice,setAndroid]=useState<boolean|null>(null);
-  const detected=useSyncExternalStore(()=>()=>{},()=>/Android/i.test(navigator.userAgent),()=>false);
-  const android=choice??detected;
-  const [notice,setNotice]=useState('');
-  useEffect(()=>{
-    if(!notice) return;
-    const timer=setTimeout(()=>setNotice(''),3200);
-    return ()=>clearTimeout(timer);
-  },[notice]);
-  async function copyAddress(){
-    try {await navigator.clipboard.writeText(support);setNotice(t.copied)}
-    catch {setNotice(t.manual)}
-  }
-  const email='mailto:'+support+'?subject='+encodeURIComponent('NOXA — iPhone beta')+'&body='+encodeURIComponent(t.mailBody);
-  return <>
-    <div className="kicker">{t.access}</div>
-    <h2>{t.betaTitle}</h2>
-    <div className="device" role="group" aria-label={t.device}>
-      <button aria-pressed={!android} onClick={()=>setAndroid(false)}><AppleLogo weight="fill" /> iPhone</button>
-      <button aria-pressed={android} onClick={()=>setAndroid(true)}><AndroidLogo weight="fill" /> Android</button>
-    </div>
-    <div className="steps" key={android?'android':'iphone'}>
-      {android ? <>
-        <p>{t.androidHint}</p>
-        <ol>{playLinks.map((href,i)=>
-          <li key={href}><Out href={href}><span>{t.androidSteps[i]}</span>{arrow}</Out></li>
-        )}</ol>
-      </> : <>
-        <p>{t.iosHint}</p>
-        <a className="cta" href={email}>{t.request}{arrow}</a>
-        <div className="copy-address">
-          <span>{support}</span>
-          <button onClick={copyAddress} title={t.copyMail} aria-label={t.copyMail}>{notice===t.copied?<Check />:<CopySimple />}</button>
-        </div>
-        <small aria-live="polite" className="notice">{notice}</small>
-        <Out className="link testflight" href={testflight}>{t.installApple}{arrow}</Out>
-      </>}
-    </div>
-  </>
 }
 
 function Events({t,urls,open}:{t:Labels;urls:Links;open:Open}){
@@ -175,7 +134,7 @@ function Events({t,urls,open}:{t:Labels;urls:Links;open:Open}){
 
 export function BetaSheet({locale,close}:{locale:Locale;close:()=>void}){
   const t=copy[locale];
-  return <Sheet type="beta" title={t.betaTitle} t={t} close={close}><Beta t={t}/></Sheet>
+  return <Sheet type="beta" title={t.betaTitle} t={t} close={close}><AndroidSteps locale={locale}/></Sheet>
 }
 export function Footer({locale}:{locale:Locale}){
   const t=copy[locale], urls=siteLinks(locale);
@@ -184,7 +143,8 @@ export function Footer({locale}:{locale:Locale}){
     <footer className="nx-foot">
       <Brand locale={locale}/>
       <nav className="legal" aria-label={t.nav}>
-        <button onClick={()=>setActive(true)}>{t.join}</button>
+        <StoreLink locale={locale} className="foot-store" compact/>
+        <button onClick={()=>setActive(true)} aria-haspopup="dialog">{t.android}</button>
         <a href={urls.submit}>{t.add}</a>
         <Link href="/support">{locale==='el'?'Υποστήριξη':'Support'}</Link>
         <a href={urls.privacy}>{t.privacy}</a>
@@ -239,18 +199,18 @@ export function Coast({locale,children}:{locale:Locale;children:ReactNode}){
             </div>
           </div>
           <div className="hero-acts">
-            <a className="place" href="#app" aria-label={t.locationHint}><WaveSine weight="thin"/><span>{t.place}</span></a>
-            <button className="cta cta-main" onClick={()=>open('beta')} aria-haspopup="dialog">{t.join}{arrow}</button>
+            <StoreLink locale={locale} className="cta cta-main"/>
+            <button className="android-link" onClick={()=>open('beta')} aria-haspopup="dialog"><AndroidLogo weight="fill" aria-hidden="true"/>{t.android}</button>
             <a className="events-link" href={urls.meets}>{t.find}{right}</a>
           </div>
         </section>
         <section className="app-story" id="app" aria-labelledby="drive-title">
           <div className="app-copy">
-            <p className="kicker">NOXA Live Drive</p>
+            <p className="kicker">NOXA Live Drive · {t.place}</p>
             <h2 className="display" id="drive-title">{t.driveTitle[0]}{" "}<br/>{t.driveTitle[1]}</h2>
             <p className="body-copy">{t.driveText}</p>
             <div className="drive-links">
-              <button className="cta" onClick={()=>open('beta')}>{t.join}{arrow}</button>
+              <StoreLink locale={locale} compact/>
               <Out href={urls.app}>{t.more}{right}</Out>
             </div>
           </div>
@@ -261,6 +221,7 @@ export function Coast({locale,children}:{locale:Locale;children:ReactNode}){
     </main>
 
     <div className="nx-week">{children}</div>
+    <Downloads locale={locale}/>
     <Footer locale={locale}/>
     {dialog==='beta'&&<BetaSheet locale={locale} close={close}/>}
     {dialog==='cinema' && <Sheet type="cinema" title={t.film} t={t} close={close}>

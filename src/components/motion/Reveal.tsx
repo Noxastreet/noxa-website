@@ -1,8 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { useReducedMotion } from "motion/react";
-import * as m from "motion/react-m";
+import { useEffect, useRef, type ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -11,27 +9,33 @@ type RevealProps = {
   distance?: number;
 };
 
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  distance = 24,
-}: RevealProps) {
-  const reduceMotion = useReducedMotion();
+export function Reveal({ children, className, delay = 0, distance = 24 }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
-  return (
-    <m.div
-      className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: distance }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.65,
-        delay: reduceMotion ? 0 : delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-    >
-      {children}
-    </m.div>
-  );
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || !node.animate || !window.IntersectionObserver) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduce.matches || node.getBoundingClientRect().top < window.innerHeight) return;
+    let animation: Animation | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (reduce.matches) return;
+      animation = node.animate([
+        { opacity: 0, transform: `translateY(${distance}px)` },
+        { opacity: 1, transform: "translateY(0)" },
+      ], { duration: 650, delay: delay * 1000, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+    });
+    observer.observe(node);
+    const stop = () => animation?.cancel();
+    reduce.addEventListener("change", stop);
+    return () => {
+      observer.disconnect();
+      reduce.removeEventListener("change", stop);
+      stop();
+    };
+  }, [delay, distance]);
+
+  return <div ref={ref} className={className}>{children}</div>;
 }

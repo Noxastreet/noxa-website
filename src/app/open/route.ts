@@ -1,3 +1,5 @@
+import { APP_STORE_URL } from "@/lib/appDistribution";
+
 // The link target stays in the URL fragment. Never fetch a profile, route or invite here.
 const page = `<!doctype html>
 <html lang="en"><head>
@@ -22,10 +24,11 @@ text-align:center;font-weight:650;border:1px solid #ffffff30;border-radius:16px;
 </style></head>
 <body><main><strong>NOXA</strong><h1>Open NOXA</h1><p>Use your browser to open this link.</p>
 <a id="launch" hidden>Open NOXA</a>
-<a id="store" href="https://apps.apple.com/app/id6811355257">App Store</a>
-<a id="android" href="/app">Android</a><small></small></main>
+<a id="store" href="${APP_STORE_URL}">App Store</a>
+<a id="android" href="/app#android">Android beta</a><small></small></main>
 <script>
 const lang=navigator.language.slice(0,2);
+if(lang==='el')document.getElementById('android').href='/el/app#android';
 const strings=({
  ru:['Совместная поездка','Профиль машины','Ссылка недействительна','Войди в аккаунт, на который пришло приглашение. Участие нужно подтвердить в NOXA.','Профиль откроется в приложении, если владелец разрешил просмотр.','Попроси отправителя прислать ссылку ещё раз.','Открыть в NOXA','Если кнопка не сработала, открой ссылку в Safari или Chrome. После установки вернись сюда и нажми ещё раз.'],
  el:['Κοινή διαδρομή','Προφίλ οχήματος','Μη έγκυρος σύνδεσμος','Συνδέσου στον λογαριασμό που έλαβε την πρόσκληση. Επιβεβαίωσε τη συμμετοχή σου στο NOXA.','Το προφίλ ανοίγει στην εφαρμογή εφόσον το επιτρέπει ο ιδιοκτήτης.','Ζήτησε έναν νέο σύνδεσμο.','Άνοιγμα στο NOXA','Αν δεν ανοίξει, δοκίμασε το Safari ή το Chrome. Μετά την εγκατάσταση, γύρισε εδώ και πάτησε ξανά.'],

@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-import { MotionProvider } from "@/components/motion/MotionProvider";
+import { APP_STORE_ID } from "@/lib/appDistribution";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { SitePreferencesGate } from "@/components/preferences/SitePreferencesGate";
 
@@ -14,7 +14,7 @@ import "@/components/scenes/sithonia.css";
 
 const SITE_TITLE = "NOXA — Automotive Platform for Greece";
 const SITE_DESCRIPTION =
-  "Discover car and moto events across Greece and meet the NOXA app for maps, crews, live drives, profiles and garages.";
+  "Discover car and moto events across Greece. Download NOXA free on the App Store to find your crew, share a live map and drive together.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://noxastreetapp.com"),
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: "NOXA",
+  itunes: { appId: APP_STORE_ID },
   other: {
     "business-profile-verification": "wuV8x90g9dkH6aci8l7Nz9Pino7AJf8uVekBeJfPrfI",
   },
@@ -86,7 +87,8 @@ export default async function RootLayout({
   return (
     <html lang={locale} data-scroll-behavior="smooth">
       <body>
-        <MotionProvider><ScrollProgress />{children}</MotionProvider>
+        <ScrollProgress />
+        {children}
         <SitePreferencesGate />
         <Analytics />
         <SpeedInsights />

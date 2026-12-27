@@ -7,7 +7,8 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { ArrowLeft } from "@phosphor-icons/react/dist/csr/ArrowLeft";
 import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight";
 import type { Locale } from "@/i18n/landing-copy";
-import { Chrome, Footer, Beta, Playback, usePlayback } from "../scenes/Coast";
+import { Downloads, StoreLink } from "../scenes/Download";
+import { Chrome, Footer, Playback, usePlayback } from "../scenes/Coast";
 import { copy, siteLinks } from "../scenes/content";
 import { Overhead } from "../scenes/Drive";
 
@@ -29,12 +30,12 @@ export function AppMarketingPage({locale}:{locale:Locale}){
       <section className="app-story nx-road" aria-label={el?"Για τον δρόμο":"Built for the road"}>
         <Overhead playing={playing} you={t.you}/>
         <div className="app-copy">
-          <p className="kicker">NOXA Live Drive</p>
+          <p className="kicker">NOXA · {t.free}</p>
           <h1 className="display">{el?"Μαζί σε κάθε":"Together at"}<br/> {el?"στροφή.":"every turn."}</h1>
-          <p className="body-copy">{el?"Όταν η παρέα χωρίζεται στη διαδρομή, δες πού βρίσκονται οι υπόλοιποι στον χάρτη. Εσύ αποφασίζεις πότε θα μοιραστείς τη θέση σου.":"A bend in the road can split the group. See your crew’s shared positions on one map and choose when to share yours."}</p>
+          <p className="body-copy">{el?"Βρες την επόμενη συνάντηση και δες την παρέα σου στον ίδιο χάρτη με το Live Drive. Εσύ επιλέγεις ποιος βλέπει τη θέση σου.":"Find your next meet and see your crew on one map with Live Drive. You decide who sees your location."}</p>
           <div className="drive-links">
-            <a className="cta" href="#beta">{t.join}<ArrowDown weight="bold"/></a>
-            <a className="link" href="#tour">{el?"Περιήγηση":"Take the tour"}<ArrowDown/></a>
+            <StoreLink locale={locale} compact/>
+            <a className="link" href="#android">{t.android}<ArrowDown aria-hidden="true"/></a>
           </div>
         </div>
         <Playback locale={locale} playing={playing} toggle={()=>setPlaying(v=>!v)}/>
@@ -54,12 +55,7 @@ export function AppMarketingPage({locale}:{locale:Locale}){
           </div>
         </div>
       </section>
-      <section id="beta" className="nx-beta">
-        <div className="nx-words"><p className="kicker">NOXA · iOS &amp; Android</p>
-        <h2>{el?"Έλα στην παρέα.":"Join the crew."}</h2>
-        <p>{el?"Διάλεξε το κινητό σου για να ξεκινήσεις. Το NOXA είναι σε δοκιμαστική έκδοση και ορισμένες λειτουργίες μπορεί να αλλάξουν.":"Choose your phone to get started. NOXA is in beta, so some features may change."}</p></div>
-        <div className="nx-beta-box"><Beta t={t}/></div>
-      </section>
+      <Downloads locale={locale}/>
     </main>
     <Footer locale={locale}/>
   </div>
