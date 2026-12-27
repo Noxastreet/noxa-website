@@ -449,6 +449,8 @@ body:has(.nx-pref[open]){overflow:hidden}
 
 /* Avoid fetching both variable faces over a mobile connection for the landing page. */
 @media (max-width: 800px) {
+  /* Keep the initial mobile hero still; the scroll-linked road transition remains. */
+  .nx.page .coast picture { animation: none; }
   .nx.page, .nx.page .nx {
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     font-synthesis: weight style;
