@@ -517,3 +517,52 @@ body:has(.nx-pref[open]){overflow:hidden}
   .nx .app-story .app-copy .drive-links .link{font-size:.84rem}
   .nx .app-story .app-copy .drive-links .cta{padding-inline:.76rem;font-size:.89rem}
 }
+
+/* Live Drive — keep the road clear between copy and device. */
+.nx .drive-preview {
+  position:absolute;
+  inset:calc(var(--cap) + 3svh) 6% calc(6rem + 2svh) auto;
+  width:24%;
+  display:grid;
+  place-items:center;
+  container-type:size;
+  perspective:1100px;
+  opacity:var(--demo-fade);
+  pointer-events:none;
+}
+.nx .drive-device {
+  width:min(90cqw,42cqh,360px);
+  aspect-ratio: 620/1319;
+  padding:min(1.6cqw,.75cqh,6px);
+  background:linear-gradient(125deg,#fafafa,#595b60 18%,#15171a 39%,#c2c6cc 76%,#35363a);
+  border-radius:16% / 7.52%;
+  box-shadow:0 2px 2px #000b,4px 5px 0 #34373c,0 24px 55px #0009;
+  animation:drive-turn 9s ease-in-out infinite alternate;
+}
+.nx .drive-device:has(img[hidden]) {display:none}
+.nx .drive-device img {
+  width:100%;
+  height:100%;
+  border: min(2cqw,1cqh,8px) solid #070708;
+  border-radius:15% / 7%;
+  background:#070708;
+}
+@keyframes drive-turn {
+  from {transform:rotateY(-14deg) rotateX(3deg) rotateZ(-3deg)}
+  to {transform:translateY(-1.5%) rotateY(9deg) rotateX(-2deg) rotateZ(2deg)}
+}
+@media(max-aspect-ratio:9/10),(max-width:680px){
+  .nx #app.app-story {flex-direction:column}
+  .nx #app .app-copy {flex:none}
+  .nx .drive-preview {
+    position:relative;
+    inset:auto;
+    width:48%;
+    align-self:flex-end;
+    flex:1;
+    margin:10px 0 76px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .nx .drive-device {animation:none}
+}
