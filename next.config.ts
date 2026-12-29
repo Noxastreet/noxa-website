@@ -36,6 +36,12 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
+        hostname: "is1-ssl.mzstatic.com",
+        pathname: "/image/thumb/PurpleSource211/v4/1c/d4/b1/1cd4b109-bdee-2382-e661-ef03e24e9928/appstore_01_map_1242x2688.png/600x1300bb.webp",
+        search: "",
+      },
+      {
+        protocol: "https",
         hostname: "images.pexels.com",
         pathname: "/photos/**",
       },
