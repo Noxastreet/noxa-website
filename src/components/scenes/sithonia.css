@@ -531,21 +531,54 @@ body:has(.nx-pref[open]){overflow:hidden}
   pointer-events:none;
 }
 .nx .drive-device {
-  width:min(90cqw,42cqh,360px);
-  aspect-ratio: 620/1319;
-  padding:min(1.6cqw,.75cqh,6px);
-  background:linear-gradient(125deg,#fafafa,#595b60 18%,#15171a 39%,#c2c6cc 76%,#35363a);
-  border-radius:16% / 7.52%;
-  box-shadow:0 2px 2px #000b,4px 5px 0 #34373c,0 24px 55px #0009;
+  position:relative;
+  width:min(94cqw,52cqh,436px);
+  aspect-ratio:368 / 610;
+  filter:drop-shadow(0 18px 18px #0008);
   animation:drive-turn 9s ease-in-out infinite alternate;
 }
 .nx .drive-device:has(img[hidden]) {display:none}
+/* The store artwork already contains a handset. Trace its silhouette
+   in poster coordinates (432 x 936), centred on the device alone. */
 .nx .drive-device img {
-  width:100%;
-  height:100%;
-  border: min(2cqw,1cqh,8px) solid #070708;
-  border-radius:15% / 7%;
-  background:#070708;
+  position:absolute;
+  width:117.3913%;
+  max-width:none;
+  height:153.4426%;
+  left:-10.87%;
+  top:-39.67%;
+  clip-path:polygon(
+    30.79% 30.66%,
+    31.48% 29.49%,
+    32.64% 28.42%,
+    34.26% 27.56%,
+    36.34% 26.82%,
+    38.66% 26.39%,
+    41.67% 26.18%,
+    82.64% 27.46%,
+    85.42% 27.67%,
+    87.73% 28.10%,
+    89.81% 28.85%,
+    91.90% 30.13%,
+    93.52% 31.62%,
+    93.98% 32.80%,
+    93.75% 34.19%,
+    80.32% 84.62%,
+    79.40% 86.54%,
+    78.01% 88.03%,
+    75.93% 89.21%,
+    73.61% 90.06%,
+    70.83% 90.49%,
+    67.59% 90.71%,
+    64.81% 90.60%,
+    17.13% 87.29%,
+    14.58% 86.86%,
+    12.50% 86.11%,
+    10.88% 85.15%,
+    9.72% 84.08%,
+    9.49% 82.69%,
+    9.72% 81.52%
+  );
 }
 @keyframes drive-turn {
   from {transform:rotateY(-14deg) rotateX(3deg) rotateZ(-3deg)}
