@@ -219,7 +219,7 @@ export function Coast({locale,children}:{locale:Locale;children:ReactNode}){
               <Image
                 src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1c/d4/b1/1cd4b109-bdee-2382-e661-ef03e24e9928/appstore_01_map_1242x2688.png/600x1300bb.webp"
                 width={600} height={1299} alt=""
-                sizes="(max-width:680px) 42vw, (max-width:1600px) 22vw, 350px"
+                sizes="(max-width:680px) 66vw, (max-aspect-ratio:9/10) 300px, (max-width:1600px) 22vw, 350px"
                 onError={event => { event.currentTarget.hidden = true; }}
               />
             </div>

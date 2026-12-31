@@ -590,10 +590,25 @@ body:has(.nx-pref[open]){overflow:hidden}
   .nx .drive-preview {
     position:relative;
     inset:auto;
-    width:48%;
-    align-self:flex-end;
+    width:min(66%,300px);
+    align-self:center;
     flex:1;
-    margin:10px 0 76px;
+    margin:4px auto 68px;
+  }
+  .nx #app .play-toggle {
+    left:50%;
+    right:auto;
+    bottom:12px;
+    transform:translateX(-50%);
+    white-space:nowrap;
+  }
+  .nx.page .journey .aerial-art:after {
+    box-shadow:none;
+    background:linear-gradient(to bottom,#0e1213 0%,#0e121300 22%,#0b0c0e00 84%,#0b0c0e 100%);
+  }
+  .nx.page #meets.meets {
+    padding-top:48px;
+    scroll-margin-top:68px;
   }
 }
 @media(prefers-reduced-motion:reduce){
