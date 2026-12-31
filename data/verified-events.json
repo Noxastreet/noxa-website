@@ -2,29 +2,6 @@
   "version": 1,
   "events": [
     {
-      "key": "gr-serres-open-track-2026-12-26",
-      "country": "GR",
-      "type": "track_day",
-      "title": "Serres Open Track Days · 26–30 Dec 2026",
-      "titleEl": "Ελεύθερη προπόνηση στις Σέρρες · 26–30 Δεκεμβρίου 2026",
-      "start": "2026-12-26T09:00:00+02:00",
-      "end": "2026-12-30T16:15:00+02:00",
-      "city": "Serres",
-      "venue": "Serres Circuit, Omonia Sports Park",
-      "venueEl": "Αυτοκινητοδρόμιο Σερρών, Αθλητικό Πάρκο Ομονοίας",
-      "organizer": "Serres Circuit",
-      "source": "https://serrescircuit.gr/event-directory/%CE%BC%CE%AE%CE%BD%CE%B1%CF%82/2026-12/",
-      "summary": "Open practice at Serres Circuit from 26 to 30 December. The track is open daily from 09:00 until 16:10 on 26–29 December and until 16:15 on 30 December. Check the car session times with the circuit.",
-      "summaryEl": "Ελεύθερη προπόνηση στο Αυτοκινητοδρόμιο Σερρών από 26 έως 30 Δεκεμβρίου. Στις 26–29 Δεκεμβρίου η πίστα λειτουργεί 09:00–16:10 και στις 30 Δεκεμβρίου 09:00–16:15. Επιβεβαίωσε με την πίστα τις ώρες για αυτοκίνητα.",
-      "verifiedAt": "2026-12-30",
-      "status": "verified",
-      "point": [
-        41.07177,
-        23.51706,
-        "https://mapcarta.com/W553200731"
-      ]
-    },
-    {
       "key": "gr-serres-open-track-2027-01-02",
       "country": "GR",
       "type": "track_day",
@@ -39,7 +16,7 @@
       "source": "https://serrescircuit.gr/event-directory/%CE%BC%CE%AE%CE%BD%CE%B1%CF%82/2027-01/",
       "summary": "Open practice at Serres Circuit from 2 to 29 January. Daily hours are 09:00–16:15 on 2–10 January, 09:00–16:20 on 11–20 January and 09:00–16:30 on 21–29 January. Check the car session times with the circuit.",
       "summaryEl": "Ελεύθερη προπόνηση στο Αυτοκινητοδρόμιο Σερρών από 2 έως 29 Ιανουαρίου. Η πίστα λειτουργεί καθημερινά 09:00–16:15 στις 2–10 Ιανουαρίου, 09:00–16:20 στις 11–20 και 09:00–16:30 στις 21–29. Επιβεβαίωσε με την πίστα τις ώρες για αυτοκίνητα.",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "status": "verified",
       "point": [
         41.07177,
@@ -62,7 +39,7 @@
       "source": "https://motorworld.de/event/fuehrung-durch-die-motorworld-koeln-9/2027-01-03/",
       "summary": "Take a one-hour tour of the former Butzweilerhof airport, its glass-fronted workshops and the Michael Schumacher collection. Check the organiser’s booking link for places.",
       "summaryEl": "Η ωριαία ξενάγηση στο παλιό αεροδρόμιο Butzweilerhof περνά από τα γυάλινα συνεργεία και τη συλλογή του Michael Schumacher. Δες τη διαθεσιμότητα στον σύνδεσμο κρατήσεων.",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "status": "verified"
     },
     {
@@ -85,7 +62,7 @@
         10.99041,
         "https://mapcarta.com/W145358949"
       ],
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "status": "verified"
     },
     {
@@ -149,8 +126,13 @@
       "source": "https://www.amotoe.org/etisies-aponomes-amotoe-2026",
       "summary": "Motorcycle racing fans are invited to the national awards ceremony. The federation will honour the top six riders in each championship and cup category.",
       "summaryEl": "Η ΑΜΟΤΟΕ προσκαλεί τους φίλους του μηχανοκίνητου αθλητισμού στην απονομή για τη σεζόν 2026. Θα τιμηθούν οι έξι πρώτοι κάθε κατηγορίας των πανελλήνιων πρωταθλημάτων και κυπέλλων.",
-      "verifiedAt": "2026-12-30",
-      "status": "verified"
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "point": [
+        38.03174,
+        23.79436,
+        "https://mapcarta.com/W409618092"
+      ]
     },
     {
       "key": "de-motorworld-cologne-tour-2027-01-24",
@@ -167,7 +149,7 @@
       "source": "https://motorworld.de/event/fuehrung-durch-die-motorworld-koeln-9/2027-01-24/",
       "summary": "Take a one-hour tour of the former Butzweilerhof airport, its glass-fronted workshops and the Michael Schumacher collection. Check the organiser’s booking link for places.",
       "summaryEl": "Η ωριαία ξενάγηση στο παλιό αεροδρόμιο Butzweilerhof περνά από τα γυάλινα συνεργεία και τη συλλογή του Michael Schumacher. Δες τη διαθεσιμότητα στον σύνδεσμο κρατήσεων.",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "status": "verified"
     },
     {
@@ -208,7 +190,7 @@
       "source": "https://serrescircuit.gr/event-directory/%CE%BC%CE%AE%CE%BD%CE%B1%CF%82/2027-02/",
       "summary": "Daily practice hours at Serres Circuit are 1–7 Feb 09:00–16:40, 8–11 Feb 09:00–16:50, 12–15 Feb 09:00–16:55, 16–19 Feb 09:00–17:00. Check car session times with the circuit.",
       "summaryEl": "Το ημερήσιο ωράριο της πίστας είναι 1–7 Φεβ 09:00–16:40, 8–11 Φεβ 09:00–16:50, 12–15 Φεβ 09:00–16:55, 16–19 Φεβ 09:00–17:00. Επιβεβαίωσε με την πίστα τις ώρες για αυτοκίνητα.",
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2026-12-31",
       "status": "verified",
       "point": [
         41.07177,
@@ -231,7 +213,7 @@
       "source": "https://classicmotorshow.de/besuchen/",
       "summary": "See classic cars and motorcycles, browse the parts market and meet owners’ clubs in Bremen. Open 09:00–18:00 on each of the three days.",
       "summaryEl": "Κλασικά αυτοκίνητα και μοτοσικλέτες, ανταλλακτικά και περίπτερα λεσχών στη Βρέμη. Η έκθεση λειτουργεί καθημερινά από τις 09:00 έως τις 18:00.",
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2026-12-31",
       "status": "verified",
       "point": [
         53.08805,
@@ -254,7 +236,7 @@
       "source": "https://motorworld.de/event/fuehrung-durch-die-motorworld-koeln-9/2027-02-07/",
       "summary": "Take a one-hour tour of the former Butzweilerhof airport, its glass-fronted workshops and the Michael Schumacher collection. Check the organiser’s booking link for places.",
       "summaryEl": "Η ωριαία ξενάγηση στο παλιό αεροδρόμιο Butzweilerhof περνά από τα γυάλινα συνεργεία και τη συλλογή του Michael Schumacher. Δες τη διαθεσιμότητα στον σύνδεσμο κρατήσεων.",
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2026-12-31",
       "status": "verified"
     },
     {
@@ -272,7 +254,7 @@
       "source": "https://motorworld.de/event/fuehrung-durch-die-motorworld-koeln-9/2027-02-21/",
       "summary": "Take a one-hour tour of the former Butzweilerhof airport, its glass-fronted workshops and the Michael Schumacher collection. Check the organiser’s booking link for places.",
       "summaryEl": "Η ωριαία ξενάγηση στο παλιό αεροδρόμιο Butzweilerhof περνά από τα γυάλινα συνεργεία και τη συλλογή του Michael Schumacher. Δες τη διαθεσιμότητα στον σύνδεσμο κρατήσεων.",
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2026-12-31",
       "status": "verified"
     },
     {
@@ -331,7 +313,7 @@
       "source": "https://motorworld.de/event/fuehrung-durch-die-motorworld-koeln-9/2027-03-07/",
       "summary": "Take a one-hour tour of the former Butzweilerhof airport, its glass-fronted workshops and the Michael Schumacher collection. Check the organiser’s booking link for places.",
       "summaryEl": "Η ωριαία ξενάγηση στο παλιό αεροδρόμιο Butzweilerhof περνά από τα γυάλινα συνεργεία και τη συλλογή του Michael Schumacher. Δες τη διαθεσιμότητα στον σύνδεσμο κρατήσεων.",
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2026-12-31",
       "status": "verified"
     },
     {
@@ -349,7 +331,7 @@
       "source": "https://motorworld.de/event/fuehrung-durch-die-motorworld-koeln-9/2027-03-21/",
       "summary": "Take a one-hour tour of the former Butzweilerhof airport, its glass-fronted workshops and the Michael Schumacher collection. Check the organiser’s booking link for places.",
       "summaryEl": "Η ωριαία ξενάγηση στο παλιό αεροδρόμιο Butzweilerhof περνά από τα γυάλινα συνεργεία και τη συλλογή του Michael Schumacher. Δες τη διαθεσιμότητα στον σύνδεσμο κρατήσεων.",
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2026-12-31",
       "status": "verified"
     },
     {
@@ -426,7 +408,7 @@
       "source": "https://motorworld.de/event/fuehrung-durch-die-motorworld-koeln-9/2027-04-04/",
       "summary": "Take a one-hour tour of the former Butzweilerhof airport, its glass-fronted workshops and the Michael Schumacher collection. Check the organiser’s booking link for places.",
       "summaryEl": "Η ωριαία ξενάγηση στο παλιό αεροδρόμιο Butzweilerhof περνά από τα γυάλινα συνεργεία και τη συλλογή του Michael Schumacher. Δες τη διαθεσιμότητα στον σύνδεσμο κρατήσεων.",
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2026-12-31",
       "status": "verified"
     },
     {
