@@ -16,7 +16,7 @@
       "source": "https://serrescircuit.gr/event-directory/%CE%BC%CE%AE%CE%BD%CE%B1%CF%82/2027-01/",
       "summary": "Open practice at Serres Circuit from 2 to 29 January. Daily hours are 09:00–16:15 on 2–10 January, 09:00–16:20 on 11–20 January and 09:00–16:30 on 21–29 January. Check the car session times with the circuit.",
       "summaryEl": "Ελεύθερη προπόνηση στο Αυτοκινητοδρόμιο Σερρών από 2 έως 29 Ιανουαρίου. Η πίστα λειτουργεί καθημερινά 09:00–16:15 στις 2–10 Ιανουαρίου, 09:00–16:20 στις 11–20 και 09:00–16:30 στις 21–29. Επιβεβαίωσε με την πίστα τις ώρες για αυτοκίνητα.",
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified",
       "point": [
         41.07177,
@@ -39,7 +39,7 @@
       "source": "https://motorworld.de/event/fuehrung-durch-die-motorworld-koeln-9/2027-01-03/",
       "summary": "Take a one-hour tour of the former Butzweilerhof airport, its glass-fronted workshops and the Michael Schumacher collection. Check the organiser’s booking link for places.",
       "summaryEl": "Η ωριαία ξενάγηση στο παλιό αεροδρόμιο Butzweilerhof περνά από τα γυάλινα συνεργεία και τη συλλογή του Michael Schumacher. Δες τη διαθεσιμότητα στον σύνδεσμο κρατήσεων.",
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified"
     },
     {
@@ -62,7 +62,7 @@
         10.99041,
         "https://mapcarta.com/W145358949"
       ],
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified"
     },
     {
@@ -108,7 +108,7 @@
         11.43826,
         "https://mapcarta.com/de/W25188984"
       ],
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified"
     },
     {
@@ -126,7 +126,7 @@
       "source": "https://www.amotoe.org/etisies-aponomes-amotoe-2026",
       "summary": "Motorcycle racing fans are invited to the national awards ceremony. The federation will honour the top six riders in each championship and cup category.",
       "summaryEl": "Η ΑΜΟΤΟΕ προσκαλεί τους φίλους του μηχανοκίνητου αθλητισμού στην απονομή για τη σεζόν 2026. Θα τιμηθούν οι έξι πρώτοι κάθε κατηγορίας των πανελλήνιων πρωταθλημάτων και κυπέλλων.",
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified",
       "point": [
         38.03174,
@@ -167,7 +167,7 @@
       "source": "https://www.messe-erfurt.de/besucher/veranstaltungskalender/veranstaltung/automobilmesse-erfurt-20270129",
       "summary": "Explore new cars, tuning projects and motorsport displays at Messe Erfurt. Friday runs from noon to 20:00, Saturday and Sunday from 09:00 to 18:00.",
       "summaryEl": "Στη Messe Erfurt θα δεις νέα μοντέλα, βελτιωμένα αυτοκίνητα και εκθέματα μηχανοκίνητου αθλητισμού. Παρασκευή 12:00–20:00, Σάββατο και Κυριακή 09:00–18:00.",
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2027-01-02",
       "status": "verified",
       "point": [
         50.95931,
@@ -190,7 +190,7 @@
       "source": "https://serrescircuit.gr/event-directory/%CE%BC%CE%AE%CE%BD%CE%B1%CF%82/2027-02/",
       "summary": "Daily practice hours at Serres Circuit are 1–7 Feb 09:00–16:40, 8–11 Feb 09:00–16:50, 12–15 Feb 09:00–16:55, 16–19 Feb 09:00–17:00. Check car session times with the circuit.",
       "summaryEl": "Το ημερήσιο ωράριο της πίστας είναι 1–7 Φεβ 09:00–16:40, 8–11 Φεβ 09:00–16:50, 12–15 Φεβ 09:00–16:55, 16–19 Φεβ 09:00–17:00. Επιβεβαίωσε με την πίστα τις ώρες για αυτοκίνητα.",
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified",
       "point": [
         41.07177,
@@ -386,11 +386,11 @@
       "summary": "Several racing series open the season at Hockenheim. Friday 09:00–18:00, Saturday 09:00–19:00 and Sunday 09:00–16:00.",
       "summaryEl": "Το Χόκενχαϊμ φιλοξενεί την πρεμιέρα της σεζόν με αγώνες διαφορετικών κατηγοριών. Παρασκευή 09:00–18:00, Σάββατο 09:00–19:00 και Κυριακή 09:00–16:00.",
       "point": [
-        49.3279,
-        8.5662,
+        49.32983,
+        8.57448,
         "https://mapcarta.com/29133696"
       ],
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified"
     },
     {
@@ -426,8 +426,13 @@
       "source": "https://www.hockenheimring.de/events/event-kalender/",
       "summary": "Visitor entry starts at 09:00. See modified cars in the paddock, drift demonstrations and time attack runs before the awards at 17:40.",
       "summaryEl": "Η είσοδος επισκεπτών αρχίζει στις 09:00. Δες βελτιωμένα αυτοκίνητα στο πάντοκ, επιδείξεις drift και γύρους time attack πριν από τις απονομές στις 17:40.",
-      "verifiedAt": "2026-12-29",
-      "status": "verified"
+      "verifiedAt": "2027-01-02",
+      "status": "verified",
+      "point": [
+        49.32983,
+        8.57448,
+        "https://mapcarta.com/29133696"
+      ]
     },
     {
       "key": "de-hockenheim-touristenfahrten-2027-04-16",
@@ -557,11 +562,11 @@
       "source": "https://www.hockenheimring.de/events/event-kalender/",
       "summary": "Watch historic racing cars on the Grand Prix circuit and meet the teams in the open paddock. The programme runs 09:00–19:00 each day from 7 to 9 May.",
       "summaryEl": "Δες ιστορικά αγωνιστικά στην πίστα και γνώρισε τις ομάδες στο ανοιχτό πάντοκ. Το πρόγραμμα διαρκεί από τις 09:00 έως τις 19:00 καθημερινά στις 7–9 Μαΐου.",
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified",
       "point": [
-        49.3279,
-        8.5662,
+        49.32983,
+        8.57448,
         "https://mapcarta.com/29133696"
       ]
     },
@@ -616,11 +621,11 @@
       "source": "https://www.hockenheimring.de/events/event-kalender/",
       "summary": "See classic and modified cars at the Hockenheimring, then head to the drift challenges and demonstration laps. Spectators and display vehicles have separate tickets.",
       "summaryEl": "Δες κλασικά και βελτιωμένα αυτοκίνητα στο Χόκενχαϊμρινγκ, δοκιμασίες drift και γύρους επίδειξης. Υπάρχουν ξεχωριστά εισιτήρια για θεατές και οχήματα επίδειξης.",
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified",
       "point": [
-        49.3279,
-        8.5662,
+        49.32983,
+        8.57448,
         "https://mapcarta.com/29133696"
       ]
     },
@@ -693,11 +698,11 @@
       "source": "https://www.hockenheimring.de/events/weitere-events/heizr-racing-dept/",
       "summary": "HEIZR brings classic cars to the Grand Prix circuit for track sessions and Legacy Runs. Visitors can also explore the open pit lane.",
       "summaryEl": "Κλασικά αυτοκίνητα βγαίνουν στην πίστα του Χόκενχαϊμ για τα σκέλη του HEIZR και τα Legacy Runs. Οι επισκέπτες μπορούν να περπατήσουν στον ανοιχτό χώρο των πιτ.",
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified",
       "point": [
-        49.3279,
-        8.5662,
+        49.32983,
+        8.57448,
         "https://mapcarta.com/29133696"
       ]
     },
@@ -734,7 +739,7 @@
       "source": "https://www.hockenheimring.de/events/event-kalender/",
       "summary": "Cars and motorcycles race on the drag strip for the 40th NitrOlympX. Circuit hours are Friday 09:00–19:00, Saturday 09:00–20:00 and Sunday 09:00–18:00.",
       "summaryEl": "Αυτοκίνητα και μοτοσικλέτες αγωνίζονται στην ευθεία επιτάχυνσης για την 40ή διοργάνωση NitrOlympX. Ωράριο πίστας την Παρασκευή 09:00–19:00, το Σάββατο 09:00–20:00 και την Κυριακή 09:00–18:00.",
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2027-01-02",
       "status": "verified"
     },
     {
@@ -752,7 +757,7 @@
       "source": "https://motorworld.de/event/automobilia-2-2027-muenchen/",
       "summary": "The summer collectors’ market brings classic car parts, models and motoring memorabilia to the Dampfdom. Admission is free.",
       "summaryEl": "Στη θερινή αγορά του Dampfdom θα βρεις ανταλλακτικά για κλασικά αυτοκίνητα, μινιατούρες και συλλεκτικά αντικείμενα. Η είσοδος είναι ελεύθερη.",
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2027-01-02",
       "status": "verified"
     },
     {
@@ -806,8 +811,13 @@
       "source": "https://www.hockenheimring.de/events/event-kalender/",
       "summary": "The motorcycle finale brings Superbike, Supersport and Sportbike racing to Hockenheim. Friday 09:00–19:00, Saturday and Sunday 09:00–18:00.",
       "summaryEl": "Ο τελικός μοτοσικλετών συγκεντρώνει τις κατηγορίες Superbike, Supersport και Sportbike. Παρασκευή 09:00–19:00, Σάββατο και Κυριακή 09:00–18:00.",
-      "verifiedAt": "2026-12-29",
-      "status": "verified"
+      "verifiedAt": "2027-01-02",
+      "status": "verified",
+      "point": [
+        49.32983,
+        8.57448,
+        "https://mapcarta.com/29133696"
+      ]
     },
     {
       "key": "de-adac-racing-weekend-hockenheim-oct-2027",
@@ -825,11 +835,11 @@
       "summary": "Amateur and semi-professional drivers return to Hockenheim for the October round. Friday 09:00–18:00, Saturday 09:00–19:00 and Sunday 09:00–17:00.",
       "summaryEl": "Ερασιτέχνες και ημιεπαγγελματίες οδηγοί επιστρέφουν στο Χόκενχαϊμ για τον γύρο του Οκτωβρίου. Παρασκευή 09:00–18:00, Σάββατο 09:00–19:00 και Κυριακή 09:00–17:00.",
       "point": [
-        49.3279,
-        8.5662,
+        49.32983,
+        8.57448,
         "https://mapcarta.com/29133696"
       ],
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified"
     },
     {
@@ -848,11 +858,11 @@
       "summary": "Watch the final DTM weekend on the Grand Prix circuit. Friday and Saturday 09:00–20:00, Sunday 09:00–19:00.",
       "summaryEl": "Το τελευταίο αγωνιστικό τριήμερο του DTM διεξάγεται στην πίστα Grand Prix. Παρασκευή και Σάββατο 09:00–20:00, Κυριακή 09:00–19:00.",
       "point": [
-        49.3279,
-        8.5662,
+        49.32983,
+        8.57448,
         "https://mapcarta.com/29133696"
       ],
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified"
     },
     {
@@ -871,11 +881,11 @@
       "summary": "Explore electric vehicles and talk to exhibitors about test drives on the circuit. Open 09:00–17:00 each day from Friday to Sunday.",
       "summaryEl": "Γνώρισε ηλεκτρικά οχήματα και ρώτησε τους εκθέτες για δοκιμαστικές διαδρομές στην πίστα. Καθημερινά 09:00–17:00 από Παρασκευή έως Κυριακή.",
       "point": [
-        49.3279,
-        8.5662,
+        49.32983,
+        8.57448,
         "https://mapcarta.com/29133696"
       ],
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified"
     },
     {
@@ -894,11 +904,11 @@
       "summary": "Friday practice runs 09:00–17:30. Saturday’s programme includes qualifying and runs 09:00–18:00. Sunday’s two-part race programme runs 09:00–17:30.",
       "summaryEl": "Παρασκευή 09:00–17:30 με προπονήσεις και Σάββατο 09:00–18:00 με κατατακτήριες δοκιμές. Το πρόγραμμα της Κυριακής διαρκεί από τις 09:00 έως τις 17:30 και περιλαμβάνει αγώνα σε δύο σκέλη.",
       "point": [
-        49.3279,
-        8.5662,
+        49.32983,
+        8.57448,
         "https://mapcarta.com/29133696"
       ],
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "status": "verified"
     },
     {
